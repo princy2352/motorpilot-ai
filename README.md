@@ -26,11 +26,12 @@ A portfolio and learning project:
 | Code coverage of `motor_controller.c` (llvm, unit tests only) | line 100 % (296/296), branch 99.38 % (159/160), function 100 %, region 100 % |
 | SIL curated suite | 14/14 scenarios, 74/74 assertions |
 | Verifier negative controls | 3/3 intentionally wrong expectations rejected |
-| Python tests (pytest) | 86/86 passed |
+| Python tests (pytest) | 89/89 passed |
 | MCP stdio protocol smoke test | 14/14 checks (mcp SDK 2.4.0) |
 | Offline AI workflow demo | 6/6 checks |
 | Seeded-defect check (P1) | 10/10 defects detected (2 only by the unit tests) |
 | Requirements | 17/17 PASS, 0 FAIL, 0 GAP, 0 not verified |
+| Linux CI (GitHub Actions, GCC 15.2, `verify-baseline`) | all 10 steps passed; gcov coverage line 100 %, branch 99.38 % |
 | Live local model (P1, optional) | `qwen3:8b`: 4 proposals, 2 schema-valid (held pending, not run), 2 rejected |
 
 The full report is `artifacts/verification_report.md`. The machine-readable
@@ -38,8 +39,9 @@ version is `artifacts/verification_summary.json`.
 
 ## Quick start
 
-Requirements: a C11 compiler, CMake ≥ 3.16 and Python 3.13. Only macOS with
-AppleClang was exercised; other platforms and Python versions were not tested. No API keys and no network access are needed
+Requirements: a C11 compiler, CMake ≥ 3.16 and Python 3.13. Exercised on macOS
+(AppleClang 15) locally and on Linux (GCC 15.2) in GitHub Actions CI; other
+platforms and Python versions were not tested. No API keys and no network access are needed
 after installing the packages.
 
 ```bash
@@ -55,18 +57,18 @@ if any gate fails. The recorded run printed:
 
 ```
 [ 1/11] PASS  build                 2.55s  AppleClang 15.0.0.15000309, exit 0, 0 warnings, library a7303cb912ff
-[ 2/11] PASS  unit_tests            0.17s  39/39 tests, 105362 checks, exit 0
-[ 3/11] PASS  coverage              1.98s  line 100%, branch 99.38% (llvm source-based coverage (Apple LLVM version 15.0.0))
-[ 4/11] PASS  sil_suite             1.25s  14/14 scenarios, 74/74 assertions, run run-20261221T230653Z-61a196
+[ 2/11] PASS  unit_tests            0.27s  39/39 tests, 105362 checks, exit 0
+[ 3/11] PASS  coverage              1.92s  line 100%, branch 99.38% (llvm source-based coverage (Apple LLVM version 15.0.0))
+[ 4/11] PASS  sil_suite             1.23s  14/14 scenarios, 74/74 assertions, run run-20261221T231553Z-86bb5a
 [ 5/11] PASS  negative_controls     0.09s  3/3 intentionally wrong expectations rejected
-[ 6/11] PASS  pytest                6.93s  86 passed in 6.61s
-[ 7/11] PASS  mcp_smoke             2.95s  14/14 protocol checks
-[ 8/11] PASS  ai_workflow_demo      3.08s  6/6 workflow checks (offline fixture, demo registry)
-[ 9/11] PASS  plots                 1.38s  8 PNG files in artifacts/plots
-[10/11] PASS  mutation             31.33s  10/10 seeded defects detected
+[ 6/11] PASS  pytest                6.87s  89 passed in 6.56s
+[ 7/11] PASS  mcp_smoke             2.99s  14/14 protocol checks
+[ 8/11] PASS  ai_workflow_demo      3.01s  6/6 workflow checks (offline fixture, demo registry)
+[ 9/11] PASS  plots                 1.36s  8 PNG files in artifacts/plots
+[10/11] PASS  mutation             31.12s  10/10 seeded defects detected
 [11/11] PASS  report             requirements 17/17 PASS, 0 FAIL, 0 GAP, 0 not verified
 
-OVERALL: PASS in 51.72 s (simulation only)
+OVERALL: PASS in 51.43 s (simulation only)
 ```
 
 Use `make verify-baseline` to skip the seeded-defect step (about 30 s).
@@ -77,7 +79,7 @@ Use `make verify-baseline` to skip the seeded-defect step (about 30 s).
 |---|---|---|
 | `make build` | `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMP_WERROR=ON` then `cmake --build build --clean-first` | `build/lib/libmotor_controller.{dylib,so}`, `build/bin/test_controller` |
 | `make test-c` | `./build/bin/test_controller` | one JSON line per test + summary; exit 0 iff all pass |
-| `make test-py` | `.venv/bin/python -m pytest -q -p no:cacheprovider` | 86 tests |
+| `make test-py` | `.venv/bin/python -m pytest -q -p no:cacheprovider` | 89 tests |
 | `make suite` | `.venv/bin/python -m verification.runner --suite curated` | `artifacts/runs/<run_id>/` with one CSV per scenario + `results.json` |
 | `make negative` | `.venv/bin/python -m verification.runner --negative-controls` | each wrong expectation must be REJECTED |
 | `make mcp-smoke` | `.venv/bin/python -m agent.mcp_smoke` | `artifacts/evidence/mcp_smoke.json` |
@@ -240,8 +242,11 @@ the JSON back in.
   enabled (R-12).
 - **Thresholds are project targets.** They are not derived from a hazard analysis.
   No ISO 26262, ASPICE or MISRA compliance is claimed.
-- **Untested here:** the Linux/GCC coverage path (gcov) and the CI workflow in
-  `.github/workflows/ci.yml`; no remote was used.
+- **CI scope:** `.github/workflows/ci.yml` runs `make verify-baseline` on GitHub's
+  Ubuntu runner (GCC 15.2) on every push: no seeded-defect step, no live model.
+  Its first run failed at the coverage step (a gcov invocation bug, fixed in
+  `0cbd201`); the run on `0cbd201` passed all 10 steps. Native arm64, Windows and
+  MCU toolchains were not exercised.
 
 ## 3–5 minute demo script
 

@@ -230,7 +230,7 @@ def measure_coverage(*, timeout: float = 300.0) -> dict[str, Any]:
         version = _run([gcov, "--version"], timeout=30)["output"].strip().splitlines()
         return {
             "available": True,
-            "tool": f"gcov ({version[0].strip() if version else 'unknown version'})",
+            "tool": version[0].strip() if version else "gcov (unknown version)",
             "scope": "firmware/src/motor_controller.c exercised by the native unit-test binary only",
             "unit_tests_exit_code": tests["exit_code"],
             "line": summary["line"],

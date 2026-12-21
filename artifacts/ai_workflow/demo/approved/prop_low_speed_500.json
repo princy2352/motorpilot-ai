@@ -3,10 +3,10 @@
     "reviewer": "offline-demo-script",
     "kind": "scripted_demo",
     "statement": "Scripted approval for the offline demonstration only; no human reviewed these expectations. Valid only in the isolated demo registry.",
-    "approved_utc": "2026-12-21T23:07:05+00:00",
+    "approved_utc": "2026-12-21T23:16:06+00:00",
     "scenario_sha256": "af82a418b2bd64a7a0fa66af7d126d0b249dd2ea8b50a09e80ebd5520dad270e",
     "proposal_source": "offline",
-    "batch_id": "batch-20261221T230704Z-f268"
+    "batch_id": "batch-20261221T231604Z-b55f"
   },
   "scenario": {
     "schema_version": 1,

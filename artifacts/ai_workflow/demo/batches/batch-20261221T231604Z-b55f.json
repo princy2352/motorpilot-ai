@@ -1,7 +1,7 @@
 {
-  "batch_id": "batch-20261221T230704Z-f268",
+  "batch_id": "batch-20261221T231604Z-b55f",
   "workspace": "demo",
-  "created_utc": "2026-12-21T23:07:04+00:00",
+  "created_utc": "2026-12-21T23:16:04+00:00",
   "source": "offline",
   "model": null,
   "latency_s": null,
@@ -71,7 +71,7 @@
     }
   ],
   "format_error": null,
-  "prompt_file": "artifacts/ai_workflow/demo/prompts/generate_tests_batch-20261221T230704Z-f268.txt",
+  "prompt_file": "artifacts/ai_workflow/demo/prompts/generate_tests_batch-20261221T231604Z-b55f.txt",
   "label": "Deterministic fixture written by the project author for the offline demonstration. These are NOT outputs of a language model.",
   "status": "validated"
 }

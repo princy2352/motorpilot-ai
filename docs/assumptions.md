@@ -120,5 +120,9 @@ and exercised as x86_64. A native arm64 build was not run. Python ran in a local
 `.venv`. The pinned packages are in
 `requirements.txt`: numpy 2.5.5, matplotlib 3.11.2, mcp 2.4.0, jsonschema 4.26.0,
 pytest 9.2.0; pydantic 2.14.4 and anyio come with `mcp`. Ollama 0.40.19 with
-`qwen3:8b` was used for the optional live-model comparison. Linux/GCC should work
-through CMake's gcov path, but that path was **not** executed here.
+`qwen3:8b` was used for the optional live-model comparison.
+
+GitHub Actions CI also runs the baseline (without the seeded-defect step) on Linux
+with GCC 15.2.0 and Python 3.13. There, gcov measured the same coverage as llvm on
+macOS: line 100 % (296/296), branch 99.38 % (159/160). The Linux library hash
+differs from the macOS one, as expected for a different compiler.

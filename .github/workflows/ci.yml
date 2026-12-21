@@ -1,6 +1,6 @@
-# P1 convenience: NOT executed for the recorded results (no remote was used).
-# Mirrors `make verify-baseline` on a Linux runner; coverage there would use the
-# gcov path, which has not been exercised on this project yet.
+# Runs `make verify-baseline` (no seeded-defect step, no live model) on a Linux
+# runner with GCC; coverage uses the gcov path. The README's recorded results come
+# from a local macOS run; this workflow covers Linux/GCC.
 name: verify
 on: [push, pull_request]
 permissions:

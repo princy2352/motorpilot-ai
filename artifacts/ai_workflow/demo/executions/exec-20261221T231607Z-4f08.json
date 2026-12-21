@@ -1,12 +1,12 @@
 {
-  "executed_utc": "2026-12-21T23:07:06+00:00",
+  "executed_utc": "2026-12-21T23:16:07+00:00",
   "workspace": "demo",
   "via": "mcp:run_scenario",
   "rejected_registry_files": [],
   "executions": [
     {
       "id": "prop_fast_settling_2000",
-      "run_id": "run-20261221T230706Z-8d00b1",
+      "run_id": "run-20261221T231606Z-90542d",
       "status": "FAIL",
       "library_sha256": "a7303cb912ff876f45e4cd327cd3887fe44e9d810f3780985b56517abb03a03e",
       "failed_assertions": [
@@ -20,23 +20,23 @@
           "reason": "observed 0.792 does not satisfy <= 0.3"
         }
       ],
-      "evidence": "artifacts/runs/run-20261221T230706Z-8d00b1/results.json"
+      "evidence": "artifacts/runs/run-20261221T231606Z-90542d/results.json"
     },
     {
       "id": "prop_load_step_at_3000",
-      "run_id": "run-20261221T230706Z-ed3b8a",
+      "run_id": "run-20261221T231606Z-2e8326",
       "status": "PASS",
       "library_sha256": "a7303cb912ff876f45e4cd327cd3887fe44e9d810f3780985b56517abb03a03e",
       "failed_assertions": [],
-      "evidence": "artifacts/runs/run-20261221T230706Z-ed3b8a/results.json"
+      "evidence": "artifacts/runs/run-20261221T231606Z-2e8326/results.json"
     },
     {
       "id": "prop_low_speed_500",
-      "run_id": "run-20261221T230706Z-a24730",
+      "run_id": "run-20261221T231606Z-f24120",
       "status": "PASS",
       "library_sha256": "a7303cb912ff876f45e4cd327cd3887fe44e9d810f3780985b56517abb03a03e",
       "failed_assertions": [],
-      "evidence": "artifacts/runs/run-20261221T230706Z-a24730/results.json"
+      "evidence": "artifacts/runs/run-20261221T231606Z-f24120/results.json"
     }
   ]
 }

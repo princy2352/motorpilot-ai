@@ -2,7 +2,7 @@
   "success": true,
   "exit_code": 0,
   "binary": "build/bin/test_controller",
-  "duration_s": 0.169,
+  "duration_s": 0.269,
   "summary": {
     "type": "summary",
     "tests": 39,

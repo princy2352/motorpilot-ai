@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-21T23:07:40+00:00",
+  "generated_utc": "2026-12-21T23:16:40+00:00",
   "simulation_only": true,
   "overall": "PASS",
   "gates": {
@@ -32,7 +32,7 @@
     "compiler_warnings": 0,
     "warning_flags": "-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wdouble-promotion -Wfloat-conversion -Wstrict-prototypes -Wmissing-prototypes -Wcast-qual -Wundef -Wformat=2 -Werror",
     "artifact_id": "a7303cb912ff",
-    "duration_s": 2.528
+    "duration_s": 2.522
   },
   "c_unit_tests": {
     "tests": 39,
@@ -65,7 +65,7 @@
     }
   },
   "sil": {
-    "run_id": "run-20261221T230653Z-61a196",
+    "run_id": "run-20261221T231553Z-86bb5a",
     "scenarios": 14,
     "passed": 14,
     "failed": 0,
@@ -180,7 +180,7 @@
     ]
   },
   "negative_controls": {
-    "checked_utc": "2026-12-21T23:06:54+00:00",
+    "checked_utc": "2026-12-21T23:15:54+00:00",
     "controls": [
       {
         "id": "neg_impossible_accuracy",
@@ -237,8 +237,8 @@
     "all_rejected": true
   },
   "python_tests": {
-    "total": 86,
-    "passed": 86,
+    "total": 89,
+    "passed": 89,
     "failed": 0,
     "errors": 0,
     "skipped": 0
@@ -405,7 +405,7 @@
         ],
         "detected": true,
         "error": null,
-        "duration_s": 3.07
+        "duration_s": 3.05
       },
       {
         "id": "M02_reset_while_enabled",
@@ -421,7 +421,7 @@
         "sil_failed_ids": [],
         "detected": true,
         "error": null,
-        "duration_s": 3.08
+        "duration_s": 3.1
       },
       {
         "id": "M03_no_antiwindup",
@@ -440,7 +440,7 @@
         "sil_failed_ids": [],
         "detected": true,
         "error": null,
-        "duration_s": 3.07
+        "duration_s": 3.06
       },
       {
         "id": "M04_duty_unbounded",
@@ -461,7 +461,7 @@
         ],
         "detected": true,
         "error": null,
-        "duration_s": 3.08
+        "duration_s": 3.07
       },
       {
         "id": "M05_stall_delayed",
@@ -480,7 +480,7 @@
         ],
         "detected": true,
         "error": null,
-        "duration_s": 3.07
+        "duration_s": 3.08
       },
       {
         "id": "M06_nan_unchecked",
@@ -498,7 +498,7 @@
         ],
         "detected": true,
         "error": null,
-        "duration_s": 3.1
+        "duration_s": 3.05
       },
       {
         "id": "M07_cmd_clamp_overspeed",
@@ -516,7 +516,7 @@
         ],
         "detected": true,
         "error": null,
-        "duration_s": 3.24
+        "duration_s": 3.12
       },
       {
         "id": "M08_no_foldback",
@@ -535,7 +535,7 @@
         ],
         "detected": true,
         "error": null,
-        "duration_s": 3.09
+        "duration_s": 3.15
       },
       {
         "id": "M09_fault_not_zeroed",
@@ -565,7 +565,7 @@
         ],
         "detected": true,
         "error": null,
-        "duration_s": 3.22
+        "duration_s": 3.16
       },
       {
         "id": "M10_overspeed_off",
@@ -584,7 +584,7 @@
         ],
         "detected": true,
         "error": null,
-        "duration_s": 3.25
+        "duration_s": 3.23
       }
     ]
   },
@@ -700,7 +700,7 @@
     "Unidirectional model: current and speed are projected to >= 0 (no regenerative braking); deceleration is coasting only.",
     "Thresholds (3 %, 2 s, 15 %, 6 A, 10 A, 3300 RPM, 0.5 s stall) are project targets for this synthetic model, not derived from a safety analysis. No ISO 26262 / ASPICE / MISRA compliance is claimed.",
     "Not implemented: FOC / dq control, Clarke-Park transforms, SVPWM, three-phase inverter switching, HIL, real MCU peripherals, RTOS, CAN/LIN/UDS.",
-    "Results were produced on macOS-27.0-x86_64-i386-64bit-Mach-O with Python 3.13.2 (x86_64, translated by Rosetta 2); other hosts, compilers and architectures were not exercised."
+    "Results in this report come from macOS-27.0-x86_64-i386-64bit-Mach-O with Python 3.13.2 (x86_64, translated by Rosetta 2). GitHub Actions CI separately runs the baseline on Linux/GCC; native arm64, Windows and MCU toolchains were not exercised."
   ],
   "traceability": [
     {

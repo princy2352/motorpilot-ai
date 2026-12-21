@@ -1,5 +1,5 @@
 {
-  "run_id": "run-20261221T230653Z-61a196",
+  "run_id": "run-20261221T231553Z-86bb5a",
   "summary": {
     "scenarios": 14,
     "passed": 14,
@@ -8,5 +8,5 @@
     "assertions": 74,
     "assertions_failed": 0
   },
-  "results": "artifacts/runs/run-20261221T230653Z-61a196/results.json"
+  "results": "artifacts/runs/run-20261221T231553Z-86bb5a/results.json"
 }

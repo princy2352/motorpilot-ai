@@ -1,6 +1,6 @@
 {
   "workspace": "artifacts/ai_workflow/demo",
-  "batch": "batch-20261221T230704Z-f268",
+  "batch": "batch-20261221T231604Z-b55f",
   "label": "Deterministic fixture written by the project author for the offline demonstration. These are NOT outputs of a language model.",
   "proposals_valid": [
     "prop_low_speed_500",
@@ -53,7 +53,7 @@
   "executions": [
     {
       "id": "prop_fast_settling_2000",
-      "run_id": "run-20261221T230706Z-8d00b1",
+      "run_id": "run-20261221T231606Z-90542d",
       "status": "FAIL",
       "library_sha256": "a7303cb912ff876f45e4cd327cd3887fe44e9d810f3780985b56517abb03a03e",
       "failed_assertions": [
@@ -67,29 +67,29 @@
           "reason": "observed 0.792 does not satisfy <= 0.3"
         }
       ],
-      "evidence": "artifacts/runs/run-20261221T230706Z-8d00b1/results.json"
+      "evidence": "artifacts/runs/run-20261221T231606Z-90542d/results.json"
     },
     {
       "id": "prop_load_step_at_3000",
-      "run_id": "run-20261221T230706Z-ed3b8a",
+      "run_id": "run-20261221T231606Z-2e8326",
       "status": "PASS",
       "library_sha256": "a7303cb912ff876f45e4cd327cd3887fe44e9d810f3780985b56517abb03a03e",
       "failed_assertions": [],
-      "evidence": "artifacts/runs/run-20261221T230706Z-ed3b8a/results.json"
+      "evidence": "artifacts/runs/run-20261221T231606Z-2e8326/results.json"
     },
     {
       "id": "prop_low_speed_500",
-      "run_id": "run-20261221T230706Z-a24730",
+      "run_id": "run-20261221T231606Z-f24120",
       "status": "PASS",
       "library_sha256": "a7303cb912ff876f45e4cd327cd3887fe44e9d810f3780985b56517abb03a03e",
       "failed_assertions": [],
-      "evidence": "artifacts/runs/run-20261221T230706Z-a24730/results.json"
+      "evidence": "artifacts/runs/run-20261221T231606Z-f24120/results.json"
     }
   ],
   "diagnoses": [
     {
-      "run_id": "run-20261221T230706Z-8d00b1",
-      "markdown": "artifacts/ai_workflow/demo/diagnoses/run-20261221T230706Z-8d00b1.md",
+      "run_id": "run-20261221T231606Z-90542d",
+      "markdown": "artifacts/ai_workflow/demo/diagnoses/run-20261221T231606Z-90542d.md",
       "classifications": [
         "expectation_stricter_than_requirement"
       ]
@@ -105,6 +105,6 @@
   },
   "passed": true,
   "live_llm": "not used in the offline demo",
-  "duration_s": 2.59,
-  "checked_utc": "2026-12-21T23:07:07+00:00"
+  "duration_s": 2.54,
+  "checked_utc": "2026-12-21T23:16:07+00:00"
 }

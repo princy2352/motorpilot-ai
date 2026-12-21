@@ -21,7 +21,7 @@
       "--clean-first"
     ]
   ],
-  "duration_s": 2.528,
+  "duration_s": 2.522,
   "compiler_warnings": 0,
   "compiler_errors": 0,
   "warning_flags": "-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wdouble-promotion -Wfloat-conversion -Wstrict-prototypes -Wmissing-prototypes -Wcast-qual -Wundef -Wformat=2 -Werror",

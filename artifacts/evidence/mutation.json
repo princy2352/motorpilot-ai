@@ -29,7 +29,7 @@
       ],
       "detected": true,
       "error": null,
-      "duration_s": 3.07
+      "duration_s": 3.05
     },
     {
       "id": "M02_reset_while_enabled",
@@ -45,7 +45,7 @@
       "sil_failed_ids": [],
       "detected": true,
       "error": null,
-      "duration_s": 3.08
+      "duration_s": 3.1
     },
     {
       "id": "M03_no_antiwindup",
@@ -64,7 +64,7 @@
       "sil_failed_ids": [],
       "detected": true,
       "error": null,
-      "duration_s": 3.07
+      "duration_s": 3.06
     },
     {
       "id": "M04_duty_unbounded",
@@ -85,7 +85,7 @@
       ],
       "detected": true,
       "error": null,
-      "duration_s": 3.08
+      "duration_s": 3.07
     },
     {
       "id": "M05_stall_delayed",
@@ -104,7 +104,7 @@
       ],
       "detected": true,
       "error": null,
-      "duration_s": 3.07
+      "duration_s": 3.08
     },
     {
       "id": "M06_nan_unchecked",
@@ -122,7 +122,7 @@
       ],
       "detected": true,
       "error": null,
-      "duration_s": 3.1
+      "duration_s": 3.05
     },
     {
       "id": "M07_cmd_clamp_overspeed",
@@ -140,7 +140,7 @@
       ],
       "detected": true,
       "error": null,
-      "duration_s": 3.24
+      "duration_s": 3.12
     },
     {
       "id": "M08_no_foldback",
@@ -159,7 +159,7 @@
       ],
       "detected": true,
       "error": null,
-      "duration_s": 3.09
+      "duration_s": 3.15
     },
     {
       "id": "M09_fault_not_zeroed",
@@ -189,7 +189,7 @@
       ],
       "detected": true,
       "error": null,
-      "duration_s": 3.22
+      "duration_s": 3.16
     },
     {
       "id": "M10_overspeed_off",
@@ -208,7 +208,7 @@
       ],
       "detected": true,
       "error": null,
-      "duration_s": 3.25
+      "duration_s": 3.23
     }
   ]
 }

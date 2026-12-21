@@ -1,7 +1,7 @@
 {
-  "run_id": "run-20261221T230706Z-8d00b1",
+  "run_id": "run-20261221T231606Z-90542d",
   "mode": "offline-rules",
-  "created_utc": "2026-12-21T23:07:07+00:00",
+  "created_utc": "2026-12-21T23:16:07+00:00",
   "simulation_only": true,
   "auto_applied_changes": false,
   "findings": [
@@ -38,8 +38,8 @@
         ]
       },
       "evidence": {
-        "results": "artifacts/runs/run-20261221T230706Z-8d00b1/results.json",
-        "csv": "artifacts/runs/run-20261221T230706Z-8d00b1/prop_fast_settling_2000.csv"
+        "results": "artifacts/runs/run-20261221T231606Z-90542d/results.json",
+        "csv": "artifacts/runs/run-20261221T231606Z-90542d/prop_fast_settling_2000.csv"
       }
     }
   ],

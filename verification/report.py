@@ -42,9 +42,10 @@ def _limitations(suite: dict | None, plat: dict | None = None) -> list[str]:
     text = "n/a (scenario not run)" if peak is None else f"{peak:.0f}"
     out = [x.replace("{stalled_peak}", text) for x in LIMITATIONS]
     if plat:
-        out.append(f"Results were produced on {plat.get('os')} with Python {plat.get('python')} "
-                   f"({plat.get('machine')}{', translated by Rosetta 2' if plat.get('rosetta_translated') else ''}); "
-                   "other hosts, compilers and architectures were not exercised.")
+        out.append(f"Results in this report come from {plat.get('os')} with Python {plat.get('python')} "
+                   f"({plat.get('machine')}{', translated by Rosetta 2' if plat.get('rosetta_translated') else ''}). "
+                   "GitHub Actions CI separately runs the baseline on Linux/GCC; native arm64, Windows and "
+                   "MCU toolchains were not exercised.")
     return out
 
 

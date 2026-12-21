@@ -1,6 +1,6 @@
 # MotorPilot AI - verification report
 
-Generated 2026-12-21T23:07:40+00:00 from executed evidence. **Simulation only** (software-in-the-loop: compiled C controller + synthetic Python motor model). No hardware, MCU or motor was used.
+Generated 2026-12-21T23:16:40+00:00 from executed evidence. **Simulation only** (software-in-the-loop: compiled C controller + synthetic Python motor model). No hardware, MCU or motor was used.
 
 **Overall: PASS**
 
@@ -8,9 +8,9 @@ Generated 2026-12-21T23:07:40+00:00 from executed evidence. **Simulation only** 
 |---|---|---|
 | Strict C11 build (-Werror) | PASS | AppleClang 15.0.0.15000309, exit 0, 0 warnings, library `a7303cb912ff` |
 | C unit tests | PASS | 39/39 tests, 105362 checks |
-| SIL curated suite | PASS | 14/14 scenarios, 74/74 assertions, run `run-20261221T230653Z-61a196` |
+| SIL curated suite | PASS | 14/14 scenarios, 74/74 assertions, run `run-20261221T231553Z-86bb5a` |
 | Verifier negative controls | PASS | 3 wrong expectations rejected |
-| Python tests (pytest) | PASS | 86/86 passed, 0 failed |
+| Python tests (pytest) | PASS | 89/89 passed, 0 failed |
 | MCP protocol smoke (stdio) | PASS | 14 checks, mcp SDK 2.4.0 |
 | AI workflow, offline | PASS | fixture proposals -> validation -> gate -> approval -> MCP run -> diagnosis |
 | Requirements | PASS | 17/17 PASS, 0 FAIL, 0 GAP, 0 not verified |
@@ -90,10 +90,10 @@ Offline demo (Deterministic fixture written by the project author for the offlin
 - [PASS] approved_scenarios_executed_via_mcp
 - [PASS] expected_pass_fail_pattern
 - [PASS] failure_diagnosed_from_evidence
-- executed approved `prop_fast_settling_2000` via MCP: FAIL (run `run-20261221T230706Z-8d00b1`)
-- executed approved `prop_load_step_at_3000` via MCP: PASS (run `run-20261221T230706Z-ed3b8a`)
-- executed approved `prop_low_speed_500` via MCP: PASS (run `run-20261221T230706Z-a24730`)
-- diagnosis `artifacts/ai_workflow/demo/diagnoses/run-20261221T230706Z-8d00b1.md`: expectation_stricter_than_requirement
+- executed approved `prop_fast_settling_2000` via MCP: FAIL (run `run-20261221T231606Z-90542d`)
+- executed approved `prop_load_step_at_3000` via MCP: PASS (run `run-20261221T231606Z-2e8326`)
+- executed approved `prop_low_speed_500` via MCP: PASS (run `run-20261221T231606Z-f24120`)
+- diagnosis `artifacts/ai_workflow/demo/diagnoses/run-20261221T231606Z-90542d.md`: expectation_stricter_than_requirement
 
 Live local model:
 - 2026-12-21T22:43:39+00:00: model `qwen3:8b` via local Ollama, measured latency 48.17 s; 4 proposals returned, 2 schema-valid, 2 rejected (codes: {'schema': 2}). Valid proposals were held pending; none were approved or executed.
@@ -140,7 +140,7 @@ Detected by unit tests only (the SIL suite alone would have missed them): `M02_r
 - Unidirectional model: current and speed are projected to >= 0 (no regenerative braking); deceleration is coasting only.
 - Thresholds (3 %, 2 s, 15 %, 6 A, 10 A, 3300 RPM, 0.5 s stall) are project targets for this synthetic model, not derived from a safety analysis. No ISO 26262 / ASPICE / MISRA compliance is claimed.
 - Not implemented: FOC / dq control, Clarke-Park transforms, SVPWM, three-phase inverter switching, HIL, real MCU peripherals, RTOS, CAN/LIN/UDS.
-- Results were produced on macOS-27.0-x86_64-i386-64bit-Mach-O with Python 3.13.2 (x86_64, translated by Rosetta 2); other hosts, compilers and architectures were not exercised.
+- Results in this report come from macOS-27.0-x86_64-i386-64bit-Mach-O with Python 3.13.2 (x86_64, translated by Rosetta 2). GitHub Actions CI separately runs the baseline on Linux/GCC; native arm64, Windows and MCU toolchains were not exercised.
 
 ## Reproduce
 

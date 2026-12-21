@@ -1,9 +1,9 @@
 {
-  "checked_utc": "2026-12-21T23:07:04+00:00",
+  "checked_utc": "2026-12-21T23:16:04+00:00",
   "transport": "stdio (server launched as subprocess: python -m agent.mcp_server)",
   "client": "mcp SDK ClientSession + stdio_client",
   "mcp_sdk_version": "2.4.0",
-  "duration_s": 2.54,
+  "duration_s": 2.59,
   "passed": true,
   "checks": [
     {
@@ -88,7 +88,7 @@
         "exit_code": 0,
         "compiler_warnings": 0,
         "artifact_id": "a7303cb912ff",
-        "duration_s": 1.736
+        "duration_s": 1.803
       }
     },
     {
@@ -110,7 +110,7 @@
       "check": "run_scenario_nominal",
       "passed": true,
       "detail": {
-        "run_id": "run-20261221T230703Z-1fceb7",
+        "run_id": "run-20261221T231604Z-7a316f",
         "status": "PASS",
         "final_mae_pct": 0.000662781229938931
       }
@@ -119,7 +119,7 @@
       "check": "get_verification_results",
       "passed": true,
       "detail": {
-        "run_id": "run-20261221T230703Z-1fceb7",
+        "run_id": "run-20261221T231604Z-7a316f",
         "summary": {
           "scenarios": 1,
           "passed": 1,
