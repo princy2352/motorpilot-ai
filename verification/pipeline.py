@@ -104,12 +104,14 @@ def step_coverage() -> tuple[bool, str]:
     if annotated:
         (EVIDENCE_DIR / "coverage_annotated.txt").write_text(annotated, encoding="utf-8")
         res["annotated_source_file"] = rel(EVIDENCE_DIR / "coverage_annotated.txt")
+    if res.get("available") and not res.get("line"):
+        res = {"available": False, "reason": "coverage tool reported no line summary"}
     _write("coverage.json", res)
     if not res.get("available"):
         # Coverage is informative: unavailability is reported, not a verification failure.
         return True, f"not available: {res.get('reason')}"
-    return True, (f"line {res['line']['percent']}%, branch {res['branch']['percent']}% "
-                  f"({res['tool']})")
+    branch = f"{res['branch']['percent']}%" if res.get("branch") else "n/a"
+    return True, f"line {res['line']['percent']}%, branch {branch} ({res['tool']})"
 
 
 _suite_run: dict = {}

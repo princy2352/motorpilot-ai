@@ -209,28 +209,66 @@ def measure_coverage(*, timeout: float = 300.0) -> dict[str, Any]:
         }
     if kind == "gcov":
         tests = run_unit_tests(build_dir=COVERAGE_BUILD_DIR)
-        gcov = shutil.which("gcov")
-        objs = list(COVERAGE_BUILD_DIR.rglob("motor_controller.c.gcda"))
-        if not gcov or not objs:
-            return {"available": False, "reason": "gcov or .gcda data not found"}
-        res = _run([gcov, "-b", "-c", "-o", str(objs[0].parent), str(FIRMWARE_SOURCE)], timeout=timeout,
+        # gcov must match the compiler that wrote the .gcno files (gcc-15 -> gcov-15).
+        major = str(manifest.get("c_compiler_version", "")).split(".")[0]
+        gcov = (shutil.which(f"gcov-{major}") if major.isdigit() else None) or shutil.which("gcov")
+        # Only the unit-test target is instrumented; its object is .../test_controller.dir/.../motor_controller.c.o
+        gcdas = sorted(COVERAGE_BUILD_DIR.rglob("motor_controller.c.gcda"),
+                       key=lambda p: "test_controller.dir" not in str(p))
+        if not gcov or not gcdas:
+            return {"available": False, "reason": "gcov or motor_controller.c.gcda not found"}
+        # CMake names coverage files after the object ("motor_controller.c.gcda"). With -o <directory>,
+        # gcov would look for "motor_controller.gcda" and find nothing; with -o <file> it strips only
+        # the last extension, which matches CMake's naming.
+        res = _run([gcov, "-b", "-c", "-o", str(gcdas[0]), str(FIRMWARE_SOURCE)], timeout=timeout,
                    cwd=COVERAGE_BUILD_DIR)
-        out = res["output"]
+        summary = parse_gcov_summary(res["output"], FIRMWARE_SOURCE.name)
+        if res["exit_code"] != 0 or summary is None:
+            return {"available": False, "reason": f"gcov exit {res['exit_code']}; no summary for "
+                    f"{FIRMWARE_SOURCE.name}: " + _tail(res["output"], 500)}
+        annotated = COVERAGE_BUILD_DIR / f"{FIRMWARE_SOURCE.name}.gcov"
+        version = _run([gcov, "--version"], timeout=30)["output"].strip().splitlines()
+        return {
+            "available": True,
+            "tool": f"gcov ({version[0].strip() if version else 'unknown version'})",
+            "scope": "firmware/src/motor_controller.c exercised by the native unit-test binary only",
+            "unit_tests_exit_code": tests["exit_code"],
+            "line": summary["line"],
+            "branch": summary["branch"],
+            "function": None,
+            "region": None,
+            "annotated_source": annotated.read_text(encoding="utf-8", errors="replace")
+            if annotated.is_file() else None,
+        }
+    return {"available": False, "reason": f"unsupported coverage kind {kind!r}"}
+
+
+def parse_gcov_summary(output: str, source_name: str) -> dict | None:
+    """Pick the summary block of `source_name` out of `gcov -b -c` output.
+
+    gcov prints one block per file (headers with inline code can appear too):
+        File '.../motor_controller.c'
+        Lines executed:100.00% of 296
+        Branches executed:100.00% of 160
+        Taken at least once:99.38% of 160
+    Returns {"line": {...}, "branch": {... or None}}, or None when the file's
+    line summary is missing, so callers never report coverage they did not get.
+    """
+    blocks = re.split(r"(?m)^File '", output)
+    for block in blocks[1:]:
+        name = block.split("'", 1)[0]
+        if Path(name).name != source_name:
+            continue
+
         def grab(label: str) -> dict | None:
-            m = re.search(label + r":\s*([\d.]+)% of (\d+)", out)
+            m = re.search(rf"(?m)^{label}:\s*([\d.]+)% of (\d+)", block)
             if not m:
                 return None
             pct, total = float(m.group(1)), int(m.group(2))
             return {"covered": round(pct * total / 100.0), "total": total, "percent": pct}
-        return {
-            "available": True,
-            "tool": "gcov",
-            "scope": "firmware/src/motor_controller.c exercised by the native unit-test binary only",
-            "unit_tests_exit_code": tests["exit_code"],
-            "line": grab("Lines executed"),
-            "branch": grab("Taken at least once"),
-            "function": None,
-            "region": None,
-            "annotated_source": None,
-        }
-    return {"available": False, "reason": f"unsupported coverage kind {kind!r}"}
+
+        line = grab("Lines executed")
+        if line is None:
+            return None
+        return {"line": line, "branch": grab("Taken at least once")}
+    return None
