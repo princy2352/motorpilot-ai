@@ -1,59 +1,62 @@
 # MotorPilot AI
 
-A portfolio and learning project:
+MotorPilot AI is a closed-loop speed controller for a small brushless DC motor,
+written in plain C11, along with the tooling to check that it does what its
+requirements say. The controller runs against a simulated motor, every test result
+is traced back to a requirement, and an MCP server lets an AI assistant propose new
+test cases. Those proposals only run after a person has reviewed and approved them.
 
-- a **C11 closed-loop motor speed controller** (PI with anti-windup, current
-  limiting, latched fault handling);
-- verified in **software-in-the-loop simulation** against a synthetic Python motor
-  model;
-- requirements traceability built from executed evidence;
-- an **MCP server** exposing safe, typed engineering tools;
-- an **AI-assisted test-proposal workflow** in which a human approves every
-  expectation before it can run.
+Everything here runs in simulation. The C code is compiled for a desktop machine
+and driven by an averaged motor model in Python with synthetic, physically
+reasonable parameters. It hasn't been run on a microcontroller or a real motor, it
+doesn't do field-oriented control, and it isn't certified against any standard.
 
-> **Simulation only.** The controller is compiled for and run on a desktop host and
-> driven by an averaged DC-equivalent motor model with synthetic parameters. No
-> hardware, motor, MCU, HIL rig or real-time target was used. Field-oriented control,
-> three-phase switching and MCU peripherals are not implemented. Nothing here is
-> production-ready or compliant with any standard.
+## What's in here
 
-## Status (from the recorded `make verify` run)
+- **Controller** (`firmware/`): a PI speed loop with anti-windup, a soft current
+  limit that folds back the duty cycle, a hard overcurrent trip, sensor checks and
+  stall detection. Faults stay latched until an explicit reset. No heap, no globals,
+  no I/O.
+- **Simulator** (`simulator/`): a DC motor model, a ctypes bridge to the compiled
+  controller, and a scenario runner that injects faults and load changes.
+- **Verification** (`verification/`):
+  - 17 requirements and 14 scenarios with pass/fail assertions;
+  - a report generator that builds the traceability matrix from what actually ran;
+  - a mutation check that plants bugs in copies of the controller to see whether the tests notice.
+- **Agent tooling** (`agent/`): an MCP server with eight narrowly scoped tools, and
+  a workflow for proposing new scenarios. Proposals can come from a local model
+  (Ollama), a JSON file, or a built-in example set.
 
-| Check | Result |
-|---|---|
-| Strict C11 build (`-Wall -Wextra -Wpedantic -Wconversion … -Werror`) | exit 0, 0 warnings (AppleClang 15.0.0) |
-| C unit tests | 39/39 passed, 105,362 checks |
-| Code coverage of `motor_controller.c` (llvm, unit tests only) | line 100 % (296/296), branch 99.38 % (159/160), function 100 %, region 100 % |
-| SIL curated suite | 14/14 scenarios, 74/74 assertions |
-| Verifier negative controls | 3/3 intentionally wrong expectations rejected |
-| Python tests (pytest) | 89/89 passed |
-| MCP stdio protocol smoke test | 14/14 checks (mcp SDK 2.4.0) |
-| Offline AI workflow demo | 6/6 checks |
-| Seeded-defect check (P1) | 10/10 defects detected (2 only by the unit tests) |
-| Requirements | 17/17 PASS, 0 FAIL, 0 GAP, 0 not verified |
-| Linux CI (GitHub Actions, GCC 15.2, `verify-baseline`) | all 10 steps passed; gcov coverage line 100 %, branch 99.38 % |
-| Live local model (P1, optional) | `qwen3:8b`: 4 proposals, 2 schema-valid (held pending, not run), 2 rejected |
+## Getting started
 
-The full report is `artifacts/verification_report.md`. The machine-readable
-version is `artifacts/verification_summary.json`.
-
-## Quick start
-
-Requirements: a C11 compiler, CMake ≥ 3.16 and Python 3.13. Exercised on macOS
-(AppleClang 15) locally and on Linux (GCC 15.2) in GitHub Actions CI; other
-platforms and Python versions were not tested. No API keys and no network access are needed
-after installing the packages.
+You need a C compiler, CMake 3.16 or newer, and Python 3.13. It has been run on
+macOS (Apple Clang 15) and on Linux with GCC 15.2 in GitHub Actions; other setups
+haven't been tried.
 
 ```bash
-make setup     # python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+make setup
 ```
 
 ```bash
-make verify    # clean build → unit tests → coverage → SIL suite → negative controls → pytest → MCP smoke → AI demo → plots → seeded defects → report
+make verify
 ```
 
-`make verify` runs `.venv/bin/python -m verification.pipeline`. It exits non-zero
-if any gate fails. The recorded run printed:
+`make setup` creates a virtualenv in `.venv` and installs the pinned dependencies
+from `requirements.txt`. The MCP server needs the 2.x `mcp` package.
+
+`make verify` runs everything else in order:
+
+1. clean build
+2. unit tests and coverage
+3. the scenario suite and a check that the verifier rejects wrong expectations
+4. the Python tests
+5. an MCP round trip
+6. the AI workflow demo
+7. plots
+8. the mutation check
+9. the reports
+
+It takes under a minute and exits non-zero if anything fails. A recent run:
 
 ```
 [ 1/11] PASS  build                 2.55s  AppleClang 15.0.0.15000309, exit 0, 0 warnings, library a7303cb912ff
@@ -71,80 +74,71 @@ if any gate fails. The recorded run printed:
 OVERALL: PASS in 51.43 s (simulation only)
 ```
 
-Use `make verify-baseline` to skip the seeded-defect step (about 30 s).
+`make verify-baseline` skips the mutation check, which is about half the runtime.
 
-## Individual commands
+## Results
 
-| Target | Command it runs | What you get |
-|---|---|---|
-| `make build` | `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMP_WERROR=ON` then `cmake --build build --clean-first` | `build/lib/libmotor_controller.{dylib,so}`, `build/bin/test_controller` |
-| `make test-c` | `./build/bin/test_controller` | one JSON line per test + summary; exit 0 iff all pass |
-| `make test-py` | `.venv/bin/python -m pytest -q -p no:cacheprovider` | 89 tests |
-| `make suite` | `.venv/bin/python -m verification.runner --suite curated` | `artifacts/runs/<run_id>/` with one CSV per scenario + `results.json` |
-| `make negative` | `.venv/bin/python -m verification.runner --negative-controls` | each wrong expectation must be REJECTED |
-| `make mcp-smoke` | `.venv/bin/python -m agent.mcp_smoke` | `artifacts/evidence/mcp_smoke.json` |
-| `make demo` | `.venv/bin/python -m agent.workflow demo --scripted-approval` | offline proposal → validation → gate → approval → run → diagnosis |
-| `make mutation` | `.venv/bin/python -m verification.mutation` | seeded-defect results |
-| `make report` | `.venv/bin/python -m verification.report` | regenerate reports from the existing evidence |
-| `make live-llm` | `.venv/bin/python -m agent.workflow compare-live --model qwen3:8b` | optional; needs a local Ollama |
-| `make clean` | `rm -rf build build-coverage artifacts/test_tmp` | |
+From the latest local run on macOS and the CI run on Linux:
 
-### Reproduce tracking and fault tests
+- The strict build (`-Wall -Wextra -Wpedantic -Wconversion … -Werror`) produces no
+  warnings with either Apple Clang 15 or GCC 15.2.
+- All 39 C unit tests and all 89 Python tests pass.
+- All 14 scenarios pass, covering 74 assertions.
+- Unit-test coverage of `motor_controller.c` is 100% of lines and 99.38% of branches
+  (159/160). llvm and gcov report the same numbers.
+- The mutation check caught all 10 planted bugs. Two of them, removing anti-windup
+  and accepting a reset while the drive is still enabled, were caught only by the
+  unit tests and not by the scenarios.
+- All 17 requirements have passing evidence, and the verifier rejects all 3
+  deliberately wrong expectations.
 
-```bash
-.venv/bin/python -m verification.runner --scenario nominal_step_1500
-```
+On a 1500 RPM step the speed settles in about 0.8 s with no overshoot. Injected
+faults cut the duty cycle to zero in the same 1 ms control period.
+
+The full write-up is in `artifacts/verification_report.md`. The
+requirement-by-requirement matrix is in `artifacts/traceability.md`, and the plots
+are in `artifacts/plots/`.
+
+## Running pieces on their own
+
+| Command | What it does |
+|---|---|
+| `make build` | strict CMake build of the controller library and unit-test binary |
+| `make test-c` | runs the C unit tests (one JSON line per test) |
+| `make test-py` | runs the Python tests |
+| `make suite` | runs all 14 scenarios and writes CSVs + `results.json` to `artifacts/runs/` |
+| `make negative` | checks that deliberately wrong expectations fail |
+| `make coverage` | builds an instrumented binary and prints coverage |
+| `make mcp-smoke` | starts the MCP server and exercises it with the SDK client |
+| `make demo` | runs the AI proposal workflow with the built-in examples |
+| `make mutation` | runs the planted-bug check |
+| `make report` | rebuilds the reports from the latest evidence |
+| `make live-llm` | asks a local Ollama model for proposals (needs Ollama running) |
+| `make clean` | removes the build directories |
+
+To run a single scenario:
 
 ```bash
 .venv/bin/python -m verification.runner --scenario hard_overcurrent
 ```
 
-Each run prints the verdict per scenario and the evidence path. The scenario
-definitions, with their expectations, are in `verification/cases/curated.json`:
+The scenarios and their expectations are in `verification/cases/curated.json`:
 
-| Scenario | What it checks | Recorded values |
+| Scenario | What it checks | Result |
 |---|---|---|
-| `nominal_step_1500` | tracking, step response | settling 0.798 s, overshoot 0.00 %, final error 0.0007 % |
-| `two_step_1500_3000` | second command | 1500→3000 RPM settles in 0.592 s, overshoot 0.00 %, peak 5.03 A |
-| `disable_during_operation` | disable → duty and integrator 0 | max duty while disabled 0 |
-| `command_bounds` | −1000, 5000, 0, 150, 1500 RPM commands | effective target ≤ 3000, 0 duty at stop |
-| `soft_current_limit` | 7.5 A measured for 50 ms | 50 limited samples, no fault, final error 0.21 % |
-| `hard_overcurrent` | 10.5 A measured for 1 sample | fault at 2.000 s, latency 0 samples, duty 0 |
-| `sensor_dropout` / `sensor_nan_speed` | invalid flag / NaN speed | latency 0 samples, duty 0 |
-| `overspeed_override` | 3400 RPM measured | latency 0 samples, duty 0 |
-| `load_disturbance` | load 0.02 → 0.06 N·m | dip 132.8 RPM, recovery 0.381 s |
-| `locked_rotor_stall` | 0.5 N·m load | stall fault at 2.560 s, peak 6.23 A, no overcurrent |
-| `stalled_feedback` | speed sensor stuck at 0 | stall fault at 2.499 s; plant reached 3895 RPM first (see limitations) |
-| `fault_latch_reset` | reset while enabled, disable, reset, enable | 2 resets rejected, 1 accepted, no restart before enable |
-| `repeat_determinism` | two identical runs | identical log hashes |
-
-Plots are in `artifacts/plots/`: `nominal_step`, `two_step`, `fault_overcurrent`,
-`soft_current_limit`, `load_disturbance`, `fault_latch_reset`, `stalled_feedback`,
-and the `fault_grid` small multiples.
-
-### Inspect the traceability matrix
-
-- `artifacts/traceability.md`: requirement → implementation (file: symbol) → tests
-  → observed outcome, with every executed piece of evidence listed.
-- `docs/traceability.md`: how status is computed (PASS / FAIL / GAP / NOT
-  VERIFIED) and the declared links.
-- `verification/requirements.json`: the 17 requirements with acceptance text and
-  machine-checkable predicates.
-
-## Output structure
-
-```
-artifacts/
-  verification_report.md        human-readable report (gates, coverage, scenarios, MCP, AI, seeded defects, limitations)
-  verification_summary.json     machine-readable status, key metrics, full traceability
-  traceability.md               requirement → implementation → test → outcome
-  audit.jsonl                   MCP/tool call audit trail (timestamp, tool, args, exit status, run id)
-  plots/*.png                   SIMULATION ONLY figures
-  evidence/                     build.json, unit_tests.json, coverage.json, suite_run.json, negative_controls.json,
-                                pytest.xml, mcp_smoke.json, ai_workflow.json, mutation.json, pipeline.json
-  runs/<run_id>/                results.json + one CSV per scenario (18 columns, 1 row per ms; gitignored, regenerate)
-  ai_workflow/demo|live/        isolated proposal workspaces (pending/, approved/, batches/, diagnoses/)
-```
+| `nominal_step_1500` | tracking a 1500 RPM step | settles in 0.798 s, no overshoot, final error 0.0007% |
+| `two_step_1500_3000` | a second, larger step | 1500→3000 RPM settles in 0.592 s, peak current 5.03 A |
+| `disable_during_operation` | disabling mid-run | duty and integrator go to zero |
+| `command_bounds` | commands of −1000, 5000, 0, 150 and 1500 RPM | clamped to 0–3000 RPM, zero duty on stop |
+| `soft_current_limit` | 7.5 A reading for 50 ms | limit engages, no fault, final error 0.21% |
+| `hard_overcurrent` | one 10.5 A reading | fault at 2.000 s, duty zero in the same sample |
+| `sensor_dropout`, `sensor_nan_speed` | invalid flag, NaN speed | fault in the same sample |
+| `overspeed_override` | 3400 RPM reading | fault in the same sample |
+| `load_disturbance` | load triples from 0.02 to 0.06 N·m | 132.8 RPM dip, back within 0.381 s |
+| `locked_rotor_stall` | 0.5 N·m load | stall fault at 2.560 s, current peaks at 6.23 A |
+| `stalled_feedback` | speed sensor stuck at 0 | stall fault at 2.499 s, but the rotor reached 3895 RPM first |
+| `fault_latch_reset` | reset while enabled, then disable, reset, enable | bad resets rejected, no restart without a new enable |
+| `repeat_determinism` | the same run twice | identical logs |
 
 ## MCP server
 
@@ -152,45 +146,44 @@ artifacts/
 .venv/bin/python -m agent.mcp_server
 ```
 
-This is a stdio server, so it waits for a client. It has 8 typed tools:
+The server speaks MCP over stdio, so on its own it just waits for a client. It
+exposes eight tools:
 
-- `get_requirements`, `build_firmware`, `run_unit_tests`, `list_scenarios`;
-- `run_scenario`, which runs only registered ids;
-- `run_curated_suite`;
-- `get_verification_results`, which accepts only a pattern-checked run id;
-- `validate_proposed_scenario`, which validates only and never runs.
+- `get_requirements`
+- `build_firmware`
+- `run_unit_tests`
+- `list_scenarios`
+- `run_scenario`, which only runs registered scenarios
+- `run_curated_suite`
+- `get_verification_results`
+- `validate_proposed_scenario`, which checks a proposal but never runs it
 
-There is no shell, file-write, network or flashing tool. Every call is appended to
-`artifacts/audit.jsonl`.
+There's deliberately no shell, file-write, network or flashing tool. Every call is
+logged to `artifacts/audit.jsonl`.
 
-To use it from an MCP client, copy `examples/mcp_client_config.json` and replace
-`/ABSOLUTE/PATH/TO` with this folder's path. Launching the server as a script from
-another working directory was tested and works. A specific desktop client was
-**not** tested; `make mcp-smoke` uses the official SDK client over stdio.
+To connect a client, copy `examples/mcp_client_config.json` and fill in the absolute
+path to this folder. `make mcp-smoke` tests the server end to end with the official
+Python SDK; it hasn't been tried with a specific desktop client.
 
-## AI-assisted workflow
+## Proposing new tests with an AI model
 
-```bash
-.venv/bin/python -m agent.workflow demo
-```
-
-This runs the offline demo and **stops at the approval gate**. It uses the labelled
-fixture in `agent/fixtures/offline_proposals.json`, which was written by the project
-author and is not model output. `--scripted-approval` continues past the gate in the
-isolated demo registry.
-
-**The real flow** (main registry `verification/cases/approved/`):
-
-```bash
-.venv/bin/python -m agent.workflow propose --source offline        # or --source ollama / --source manual --input FILE
-```
+A model can suggest new scenarios, but it can't run them. Each proposal is checked
+against the scenario schema and held in a pending folder until someone reviews the
+expected outcomes and approves it by typing a confirmation. Approved scenarios run
+through the MCP server. If one fails, the diagnosis step works out from the stored
+results whether the test or the controller is at fault. Nothing gets edited or
+loosened automatically.
 
 ```bash
-.venv/bin/python -m agent.workflow review                          # read each pending scenario and its EXPECT lines
+.venv/bin/python -m agent.workflow propose --source offline
 ```
 
 ```bash
-.venv/bin/python -m agent.workflow approve prop_low_speed_500 --reviewer "your name"   # type: APPROVE prop_low_speed_500
+.venv/bin/python -m agent.workflow review
+```
+
+```bash
+.venv/bin/python -m agent.workflow approve prop_low_speed_500 --reviewer "your name"
 ```
 
 ```bash
@@ -201,103 +194,64 @@ isolated demo registry.
 .venv/bin/python -m agent.workflow diagnose <run_id>
 ```
 
-Model output is treated as untrusted data. It is schema-validated through MCP and
-held pending until a human approves each expectation. Curated expectations are never
-edited, and failing tests are never loosened automatically.
+`--source offline` uses a small hand-written example set in
+`agent/fixtures/offline_proposals.json`. `--source ollama` asks a model running
+locally; it only connects to localhost.
 
-**Optional local model.** With [Ollama](https://ollama.com) running locally and a
-model pulled, run `make live-llm`. It talks only to `127.0.0.1`. The recorded run
-used `qwen3:8b`, took 57.5 s and then 48.2 s, and produced byte-identical output
-both times (temperature 0, seed 7). Results:
+With `qwen3:8b`, the model returned four proposals in about 50 seconds:
 
-- 4 proposals returned;
-- 2 rejected by the schema: the model invented the metric names
-  `fault_seen_current_limit` and `fault_seen_sensor_nonfinite`;
-- 2 schema-valid, and held pending without being executed.
+- two were rejected because they used metric names that don't exist;
+- two passed validation and are waiting for review.
 
-One of the valid proposals (`prop_003`) expects a stall fault but never sends
-`enable`, so the controller would stay IDLE and that expectation could not be met.
-The reviewer notes flag it. This is why approval is a human step.
+One of the two valid ones expects a stall fault but never enables the motor, so it
+could never pass. That's exactly what the review step is for.
 
-Without Ollama, use `propose --source manual`. It exports the prompt to
-`artifacts/ai_workflow/prompts/` so you can paste it into any model and feed
-the JSON back in.
+If you don't have Ollama, `--source manual` writes the prompt to
+`artifacts/ai_workflow/prompts/`. You can paste it into any model and feed the JSON
+answer back in with `--input`.
 
-## Limitations
+## Known limitations
 
-- **Plant:** averaged DC-equivalent model with synthetic parameters
-  (`docs/assumptions.md`). There are no phases, PWM ripple, noise, quantisation or
-  sensor delay, and no regeneration (current and speed ≥ 0).
-- **Host only:** compiled and run as x86_64 under Rosetta 2 on Apple-silicon macOS.
-  Timing, ISR latency, the MCU FPU and peripherals were not verified, and host
-  runtimes are not MCU timings.
-- **Fault detection uses the supervised sensors.** With speed feedback stuck at 0,
-  the simulated rotor reached 3895 RPM before the stall timer tripped. A real drive
-  needs independent plausibility checks.
-- **Soft current-limit foldback** compounds when the current reading does not
-  respond to duty: duty went to about 0 within 20 ms in `soft_current_limit`. See
-  `docs/architecture.md`.
-- **Anti-windup (R-07)** has no SIL scenario. The seeded-defect check showed that
-  removing it is caught only by the unit tests; the same applies to resetting while
-  enabled (R-12).
-- **Thresholds are project targets.** They are not derived from a hazard analysis.
-  No ISO 26262, ASPICE or MISRA compliance is claimed.
-- **CI scope:** `.github/workflows/ci.yml` runs `make verify-baseline` on GitHub's
-  Ubuntu runner (GCC 15.2) on every push: no seeded-defect step, no live model.
-  Its first run failed at the coverage step (a gcov invocation bug, fixed in
-  `0cbd201`); the run on `0cbd201` passed all 10 steps. Native arm64, Windows and
-  MCU toolchains were not exercised.
+- **The motor model is simple.** It has no phases, no PWM ripple, no sensor noise or
+  delay, and no regenerative braking. The parameters are synthetic; see
+  `docs/assumptions.md`.
+- **Nothing was tested on target hardware.** Timing, interrupt latency and
+  microcontroller peripherals are out of scope. The macOS builds were x86_64,
+  running under Rosetta on Apple silicon.
+- **Faults are detected with the same sensors being supervised.** With the speed
+  feedback stuck at zero, the rotor reached 3895 RPM before the stall check tripped.
+  A real drive would need an independent plausibility check, such as back-EMF.
+- **The soft current limit is aggressive when the reading is wrong.** If the
+  measured current stays high no matter what the duty does, the foldback drives the
+  duty close to zero within about 20 ms (see `docs/architecture.md`).
+- **Anti-windup has no dedicated scenario.** It is covered by unit tests only.
+- **The thresholds are project choices**, not the result of a hazard analysis.
+- **CI covers less than the local run.** It runs `make verify-baseline` on Linux, so
+  it doesn't include the mutation check or the live-model comparison.
 
-## 3–5 minute demo script
-
-| Time | Do | Say / show |
-|---|---|---|
-| 0:00 | Open this README, then `firmware/src/motor_controller.c` (`mc_step`) | "Pure C11 controller, no heap or I/O; PI + anti-windup, duty ceiling, latched faults." |
-| 0:40 | `make test-c` | 39 tests, JSON per test, exit code 0 |
-| 1:10 | `.venv/bin/python -m verification.runner --scenario hard_overcurrent`, open `artifacts/plots/fault_overcurrent.png` | fault at exactly 2.000 s, duty zero in the same sample, simulation only |
-| 1:50 | `.venv/bin/python -m verification.runner --negative-controls` | the verifier rejects wrong expectations |
-| 2:20 | `make mcp-smoke` | real MCP stdio round trip, tool list, unsafe id rejected |
-| 2:50 | `.venv/bin/python -m agent.workflow demo` | malformed proposals rejected; valid ones **stop at the human gate** |
-| 3:30 | Open `artifacts/verification_report.md` and `artifacts/traceability.md` | 17/17 requirements with evidence; seeded defects; limitations |
-| 4:15 | Open `artifacts/plots/stalled_feedback.png` | honest gap: the stuck sensor let the rotor reach 3895 RPM before the stall trip |
-
-## Repository layout
+## Layout
 
 ```
-firmware/        include/motor_controller.h, src/motor_controller.c      (the controller; C11)
-tests/c/         test_controller.c                                        (39 unit tests)
-tests/python/    test_plant, test_sil, test_schema, test_mcp, test_workflow, test_report
-simulator/       plant.py, bridge.py (ctypes), scenarios.py, run.py, metrics.py, paths.py
-verification/    requirements.json, cases/, schemas/, runner.py, registry.py, toolchain.py,
-                 report.py, plots.py, pipeline.py, mutation.py
-agent/           mcp_server.py, mcp_client.py, mcp_smoke.py, workflow.py, llm.py, validate.py, audit.py,
-                 prompts/, fixtures/
-docs/            architecture.md, assumptions.md, learning-guide.md, traceability.md
-examples/        mcp_client_config.json
+firmware/       motor_controller.h, motor_controller.c
+tests/c/        C unit tests
+tests/python/   plant, SIL, schema, MCP, workflow, report and coverage-parser tests
+simulator/      motor model, ctypes bridge, scenario compiler, closed-loop runner, metrics
+verification/   requirements, scenarios, schema, runner, reports, plots, pipeline, mutation check
+agent/          MCP server and client, smoke test, proposal workflow, Ollama adapter
+docs/           architecture, assumptions, walkthrough, traceability, demo
+examples/       MCP client config
 ```
 
-## Platform and dependency choices
+## Docs
 
-- Recorded on macOS 27.0, Apple silicon, with an x86_64 toolchain under Rosetta 2:
-  AppleClang 15.0.0, CMake 3.29.3, Python 3.13.2.
-- `requirements.txt` pins numpy 2.5.5, matplotlib 3.11.2, mcp 2.4.0, jsonschema
-  4.26.0 and pytest 9.2.0. The server uses the mcp **2.x** API (`MCPServer`); mcp
-  1.x will not work.
-- No LLM framework. The Ollama adapter is 77 lines over `urllib` and connects
-  to loopback only.
-
-## Further reading in this repository
-
-- `docs/architecture.md`: components, state machine, `mc_step` order, current-limit
-  and anti-windup design history, SIL timestamp convention, MCP and workflow design.
-- `docs/assumptions.md`: units, plant equations and parameters, derived time
-  constants, tuning rationale, thresholds.
-- `docs/learning-guide.md`: reading order, concepts, testing layers, a fault traced
-  end to end, exercises and interview questions.
-
-No external standards documents were consulted or are cited. The MCP integration
-was written against the installed `mcp` 2.4.0 package's own interfaces.
+- `docs/architecture.md`: how the parts fit together, the controller state machine,
+  and why the current limit and anti-windup ended up the way they did
+- `docs/assumptions.md`: units, motor equations and parameters, tuning, thresholds
+- `docs/walkthrough.md`: where to start reading, the control ideas, what each test
+  layer catches, and one fault traced end to end
+- `docs/traceability.md`: how requirement status is worked out
+- `docs/demo.md`: a five-minute tour
 
 ## License
 
-No license has been chosen. Choosing one is up to the repository owner.
+No license has been chosen yet.

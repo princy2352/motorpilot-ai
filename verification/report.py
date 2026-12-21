@@ -55,7 +55,7 @@ def _load(name: str) -> Any:
 
 
 def _load_live() -> Any:
-    """Optional P1 evidence written by `python -m agent.workflow compare-live`."""
+    """Optional evidence written by `python -m agent.workflow compare-live`."""
     path = AI_DIR / "live" / "comparison.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 

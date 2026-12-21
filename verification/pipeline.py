@@ -1,14 +1,14 @@
 """One-command baseline verification (simulation only).
 
   python -m verification.pipeline                  # baseline + seeded-defect check
-  python -m verification.pipeline --skip-mutation  # P0 baseline only
+  python -m verification.pipeline --skip-mutation  # baseline only
 
 Steps, in order, each writing evidence under artifacts/evidence/:
   1 clean strict build      5 verifier negative controls   9 plots from the suite run
   2 C unit tests            6 pytest (junit with req IDs)  10 reports + traceability
   3 tool-measured coverage  7 MCP stdio protocol smoke
   4 curated SIL suite       8 offline AI workflow demo (isolated demo registry)
-  (P1) seeded-defect mutation check on temporary copies, unless --skip-mutation
+  then a seeded-defect mutation check on temporary copies, unless --skip-mutation
 
 Stale evidence is removed first, so every report line comes from this run.
 Exit status is 0 only if every gate passed. Subprocesses use fixed argument
@@ -183,7 +183,7 @@ def step_mutation() -> tuple[bool, str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--skip-mutation", action="store_true", help="skip the seeded-defect check (P1, ~30 s)")
+    ap.add_argument("--skip-mutation", action="store_true", help="skip the seeded-defect check (~30 s)")
     args = ap.parse_args(argv)
 
     if EVIDENCE_DIR.is_dir():

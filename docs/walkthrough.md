@@ -1,7 +1,8 @@
-# Learning guide
+# Walkthrough
 
-A path through the project for someone learning embedded motor control and
-software verification. Everything here is software-in-the-loop simulation.
+How the pieces fit together: where to start reading, the control ideas behind
+`mc_step`, what each test layer catches, and one fault traced end to end.
+Everything here is software-in-the-loop simulation.
 
 ## 1. Reading order
 
@@ -144,7 +145,7 @@ current reads 10.5 A for one sample.
 To see a failure, run the seeded-defect check: `M09_fault_not_zeroed` breaks
 step 3, and 9 unit tests plus 5 scenarios fail.
 
-## 5. Exercises
+## 5. Things to try
 
 1. Raise `kp` 3× in `mc_default_config`, rebuild, and run `make suite`. Which
    assertions fail first? Restore the value afterwards.
@@ -160,7 +161,7 @@ step 3, and 9 unit tests plus 5 scenarios fail.
 6. Port `firmware/` to a microcontroller project of your choice. What would you
    need to verify that this repository cannot?
 
-## 6. Interview questions (with short answers)
+## 6. Design questions
 
 1. **What is the difference between MIL, SIL and HIL? Which one is this?**
    Model-in-the-loop simulates a model of the controller; software-in-the-loop runs

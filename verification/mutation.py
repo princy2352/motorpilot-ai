@@ -1,4 +1,4 @@
-"""Seeded-defect (mutation) check, P1.
+"""Seeded-defect (mutation) check.
 
 Each mutant is one exact textual change to a TEMPORARY COPY of the controller
 source under build/mutation/<id>/. The copy is built with the same CMake

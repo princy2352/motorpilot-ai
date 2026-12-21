@@ -570,7 +570,7 @@ def _coverage_of(scenarios: list[dict]) -> dict:
 
 
 async def compare_live(model: str, max_proposals: int) -> dict:
-    """P1: ask a live local model for proposals and compare them with the curated suite.
+    """Ask a live local model for proposals and compare them with the curated suite.
     Valid proposals are only held pending; nothing is approved or executed here."""
     ws = workspace("live")
     _reset_workspace(ws)
@@ -651,7 +651,7 @@ def main(argv: list[str] | None = None) -> int:
     m = sub.add_parser("demo", help="deterministic offline end-to-end demonstration")
     m.add_argument("--scripted-approval", action="store_true",
                    help="explicitly allow labelled scripted approval inside the isolated demo registry")
-    c = sub.add_parser("compare-live", help="P1: live local-model proposals vs curated suite (no execution)")
+    c = sub.add_parser("compare-live", help="optional: live local-model proposals vs curated suite (no execution)")
     c.add_argument("--model", default=DEFAULT_MODEL)
     c.add_argument("--max", type=int, default=4)
     args = ap.parse_args(argv)

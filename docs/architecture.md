@@ -27,7 +27,7 @@ Nothing here runs on, or has been validated against, real hardware.
  │  registry.py   curated + human-approved scenarios (sha256-pinned)  ◄───────────────┼──┘
  │  runner.py     run scenarios → artifacts/runs/<run_id>/{*.csv, results.json}       │
  │  report.py     evidence → verification_report.md / summary.json / traceability.md  │
- │  pipeline.py   one-command baseline        mutation.py  seeded-defect check (P1)   │
+ │  pipeline.py   one-command baseline        mutation.py  seeded-defect check        │
  └──────────────────────────────┬─────────────────────────────────────────────────────┘
                                 │
  ┌──────────────────────────────▼──────────────────────────────┐
