@@ -1,0 +1,45 @@
+{
+  "approval": {
+    "reviewer": "offline-demo-script",
+    "kind": "scripted_demo",
+    "statement": "Scripted approval for the offline demonstration only; no human reviewed these expectations. Valid only in the isolated demo registry.",
+    "approved_utc": "2026-12-21T23:07:05+00:00",
+    "scenario_sha256": "a1681382da4f46f806467b6db7ad7426a8c10a4d0d4d126b9a276cd93b4516e5",
+    "proposal_source": "offline",
+    "batch_id": "batch-20261221T230704Z-f268"
+  },
+  "scenario": {
+    "schema_version": 1,
+    "id": "prop_fast_settling_2000",
+    "title": "2000 RPM step expected to settle within 0.3 s",
+    "description": "Fixture: deliberately over-optimistic settling expectation (0.3 s) to exercise the failure-diagnosis path.",
+    "duration_s": 4.0,
+    "commands": [
+      {
+        "time_s": 0.0,
+        "rpm": 2000
+      }
+    ],
+    "events": [
+      {
+        "time_s": 0.0,
+        "type": "enable"
+      }
+    ],
+    "assertions": [
+      {
+        "metric": "max_settling_time_s",
+        "op": "<=",
+        "value": 0.3
+      },
+      {
+        "metric": "final_mae_pct",
+        "op": "<=",
+        "value": 3.0
+      }
+    ],
+    "requirement_ids": [
+      "R-05"
+    ]
+  }
+}

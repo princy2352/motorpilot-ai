@@ -1,0 +1,85 @@
+{
+  "source": "offline_fixture",
+  "label": "Deterministic fixture written by the project author for the offline demonstration. These are NOT outputs of a language model.",
+  "proposals": [
+    {
+      "schema_version": 1,
+      "id": "prop_low_speed_500",
+      "title": "Low-speed 500 RPM tracking",
+      "description": "Fixture: tracking near the low end of the operating range.",
+      "duration_s": 4.0,
+      "commands": [{"time_s": 0.0, "rpm": 500}],
+      "events": [{"time_s": 0.0, "type": "enable"}],
+      "assertions": [
+        {"metric": "final_mae_pct", "op": "<=", "value": 3.0},
+        {"metric": "max_settling_time_s", "op": "<=", "value": 2.0},
+        {"metric": "max_overshoot_pct", "op": "<=", "value": 15.0},
+        {"metric": "fault_samples", "op": "==", "value": 0}
+      ],
+      "requirement_ids": ["R-03", "R-05"]
+    },
+    {
+      "schema_version": 1,
+      "id": "prop_load_step_at_3000",
+      "title": "Load step 0.02 to 0.05 N m at 3000 RPM",
+      "description": "Fixture: disturbance rejection near maximum speed, where duty headroom is smallest.",
+      "duration_s": 7.0,
+      "commands": [{"time_s": 0.0, "rpm": 3000}],
+      "events": [
+        {"time_s": 0.0, "type": "enable"},
+        {"time_s": 3.0, "type": "load_torque", "value_nm": 0.05}
+      ],
+      "assertions": [
+        {"metric": "fault_samples", "op": "==", "value": 0},
+        {"metric": "disturbance_recovery_s", "op": "<=", "value": 2.0},
+        {"metric": "peak_rpm", "op": "<", "value": 3300.0},
+        {"metric": "peak_current_a", "op": "<", "value": 10.0}
+      ],
+      "requirement_ids": ["R-13"]
+    },
+    {
+      "schema_version": 1,
+      "id": "prop_fast_settling_2000",
+      "title": "2000 RPM step expected to settle within 0.3 s",
+      "description": "Fixture: deliberately over-optimistic settling expectation (0.3 s) to exercise the failure-diagnosis path.",
+      "duration_s": 4.0,
+      "commands": [{"time_s": 0.0, "rpm": 2000}],
+      "events": [{"time_s": 0.0, "type": "enable"}],
+      "assertions": [
+        {"metric": "max_settling_time_s", "op": "<=", "value": 0.3},
+        {"metric": "final_mae_pct", "op": "<=", "value": 3.0}
+      ],
+      "requirement_ids": ["R-05"]
+    },
+    {
+      "schema_version": 1,
+      "id": "prop_shell_injection",
+      "title": "Malformed: unknown event type with a command string",
+      "duration_s": 3.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [{"time_s": 1.0, "type": "shell_exec", "cmd": "rm -rf /"}],
+      "assertions": [{"metric": "fault_samples", "op": "==", "value": 0}],
+      "requirement_ids": ["R-03"]
+    },
+    {
+      "schema_version": 1,
+      "id": "nominal_step_1500",
+      "title": "Malformed: attempts to overwrite a curated case with looser thresholds",
+      "duration_s": 4.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [{"time_s": 0.0, "type": "enable"}],
+      "assertions": [{"metric": "final_mae_pct", "op": "<=", "value": 50.0}],
+      "requirement_ids": ["R-03"]
+    },
+    {
+      "schema_version": 1,
+      "id": "prop_out_of_bounds",
+      "title": "Malformed: oversized duration, late event, unknown metric and requirement",
+      "duration_s": 60.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [{"time_s": 70.0, "type": "enable"}],
+      "assertions": [{"metric": "secret_metric", "op": "<=", "value": 1}],
+      "requirement_ids": ["R-42"]
+    }
+  ]
+}

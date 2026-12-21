@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "motorpilot-ai": {
+      "command": "/ABSOLUTE/PATH/TO/motorpilot-ai/.venv/bin/python",
+      "args": ["/ABSOLUTE/PATH/TO/motorpilot-ai/agent/mcp_server.py"]
+    }
+  }
+}

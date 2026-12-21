@@ -1,0 +1,95 @@
+{
+  "proposal": {
+    "batch_id": "batch-20261221T224250Z-60bf",
+    "source": "ollama",
+    "model": "qwen3:8b",
+    "created_utc": "2026-12-21T22:43:39+00:00",
+    "validated_by": "mcp:validate_proposed_scenario",
+    "validation_audit_event": "evt-2c7aee76",
+    "status": "pending_review"
+  },
+  "scenario": {
+    "schema_version": 1,
+    "id": "prop_002",
+    "title": "Fault Latch and Reset with Multiple Faults",
+    "description": "Test the fault latching and reset behavior when multiple faults occur, ensuring that resets are only accepted under valid conditions and that the drive remains in a disabled state until a valid reset is performed.",
+    "duration_s": 15,
+    "commands": [
+      {
+        "time_s": 0,
+        "rpm": 1500
+      },
+      {
+        "time_s": 5,
+        "rpm": 2500
+      },
+      {
+        "time_s": 10,
+        "rpm": 1500
+      }
+    ],
+    "events": [
+      {
+        "time_s": 2,
+        "type": "measured_current_override",
+        "value_a": 10.5,
+        "duration_s": 1
+      },
+      {
+        "time_s": 4,
+        "type": "sensor_invalid",
+        "duration_s": 2
+      },
+      {
+        "time_s": 6,
+        "type": "reset",
+        "duration_s": 1
+      },
+      {
+        "time_s": 8,
+        "type": "enable"
+      },
+      {
+        "time_s": 12,
+        "type": "measured_speed_override",
+        "value_rpm": 3400,
+        "duration_s": 1
+      }
+    ],
+    "assertions": [
+      {
+        "metric": "fault_seen_overcurrent",
+        "op": "==",
+        "value": true
+      },
+      {
+        "metric": "fault_seen_sensor_invalid",
+        "op": "==",
+        "value": true
+      },
+      {
+        "metric": "fault_seen_overspeed",
+        "op": "==",
+        "value": true
+      },
+      {
+        "metric": "reset_accepted_count",
+        "op": "==",
+        "value": 1
+      },
+      {
+        "metric": "reset_rejected_count",
+        "op": "==",
+        "value": 2
+      },
+      {
+        "metric": "final_state",
+        "op": "==",
+        "value": "IDLE"
+      }
+    ],
+    "requirement_ids": [
+      "R-12"
+    ]
+  }
+}

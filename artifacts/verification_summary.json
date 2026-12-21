@@ -1,0 +1,2235 @@
+{
+  "generated_utc": "2026-12-21T23:07:40+00:00",
+  "simulation_only": true,
+  "overall": "PASS",
+  "gates": {
+    "build_strict_warnings": true,
+    "c_unit_tests": true,
+    "sil_curated_suite": true,
+    "negative_controls_rejected": true,
+    "python_tests": true,
+    "mcp_protocol_smoke": true,
+    "ai_workflow_offline": true,
+    "requirements_all_pass": true
+  },
+  "platform": {
+    "os": "macOS-27.0-x86_64-i386-64bit-Mach-O",
+    "machine": "x86_64",
+    "rosetta_translated": true,
+    "python": "3.13.2",
+    "cmake": "cmake version 3.29.3",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "mcp": "2.4.0",
+    "jsonschema": "4.26.0",
+    "pytest": "9.2.0",
+    "pydantic": "2.14.4"
+  },
+  "build": {
+    "success": true,
+    "exit_code": 0,
+    "compiler": "AppleClang 15.0.0.15000309",
+    "compiler_warnings": 0,
+    "warning_flags": "-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wdouble-promotion -Wfloat-conversion -Wstrict-prototypes -Wmissing-prototypes -Wcast-qual -Wundef -Wformat=2 -Werror",
+    "artifact_id": "a7303cb912ff",
+    "duration_s": 2.528
+  },
+  "c_unit_tests": {
+    "tests": 39,
+    "passed": 39,
+    "failed": 0,
+    "checks": 105362
+  },
+  "coverage": {
+    "tool": "llvm source-based coverage (Apple LLVM version 15.0.0)",
+    "scope": "firmware/src/motor_controller.c exercised by the native unit-test binary only",
+    "line": {
+      "covered": 296,
+      "total": 296,
+      "percent": 100
+    },
+    "branch": {
+      "covered": 159,
+      "total": 160,
+      "percent": 99.38
+    },
+    "function": {
+      "covered": 12,
+      "total": 12,
+      "percent": 100
+    },
+    "region": {
+      "covered": 268,
+      "total": 268,
+      "percent": 100
+    }
+  },
+  "sil": {
+    "run_id": "run-20261221T230653Z-61a196",
+    "scenarios": 14,
+    "passed": 14,
+    "failed": 0,
+    "errors": 0,
+    "assertions": 74,
+    "assertions_failed": 0,
+    "library_sha256": "a7303cb912ff876f45e4cd327cd3887fe44e9d810f3780985b56517abb03a03e",
+    "per_scenario": [
+      {
+        "id": "nominal_step_1500",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-03",
+          "R-05",
+          "R-06",
+          "R-14"
+        ]
+      },
+      {
+        "id": "two_step_1500_3000",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-04",
+          "R-05"
+        ]
+      },
+      {
+        "id": "disable_during_operation",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-02"
+        ]
+      },
+      {
+        "id": "command_bounds",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-06"
+        ]
+      },
+      {
+        "id": "soft_current_limit",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-08"
+        ]
+      },
+      {
+        "id": "hard_overcurrent",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-09"
+        ]
+      },
+      {
+        "id": "sensor_dropout",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-10"
+        ]
+      },
+      {
+        "id": "sensor_nan_speed",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-10"
+        ]
+      },
+      {
+        "id": "overspeed_override",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-11"
+        ]
+      },
+      {
+        "id": "load_disturbance",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-13"
+        ]
+      },
+      {
+        "id": "locked_rotor_stall",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-13",
+          "R-08"
+        ]
+      },
+      {
+        "id": "stalled_feedback",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-13"
+        ]
+      },
+      {
+        "id": "fault_latch_reset",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-12"
+        ]
+      },
+      {
+        "id": "repeat_determinism",
+        "status": "PASS",
+        "requirement_ids": [
+          "R-14"
+        ]
+      }
+    ]
+  },
+  "negative_controls": {
+    "checked_utc": "2026-12-21T23:06:54+00:00",
+    "controls": [
+      {
+        "id": "neg_impossible_accuracy",
+        "description": "Expects final MAE <= 0.00001 %, which the simulation cannot meet.",
+        "verdict": "FAIL",
+        "failed_assertions": [
+          {
+            "metric": "final_mae_pct",
+            "op": "<=",
+            "expected": 1e-05,
+            "observed": 0.000662781229938931,
+            "unit": "% of target",
+            "passed": false,
+            "reason": "observed 0.000662781229938931 does not satisfy <= 1e-05"
+          }
+        ],
+        "correctly_rejected": true
+      },
+      {
+        "id": "neg_nominal_expects_fault",
+        "description": "",
+        "verdict": "FAIL",
+        "failed_assertions": [
+          {
+            "metric": "fault_seen_overcurrent",
+            "op": "==",
+            "expected": true,
+            "observed": false,
+            "unit": "",
+            "passed": false,
+            "reason": "observed False does not satisfy == True"
+          }
+        ],
+        "correctly_rejected": true
+      },
+      {
+        "id": "neg_overcurrent_expects_running",
+        "description": "",
+        "verdict": "FAIL",
+        "failed_assertions": [
+          {
+            "metric": "final_state",
+            "op": "==",
+            "expected": "RUNNING",
+            "observed": "FAULT",
+            "unit": "",
+            "passed": false,
+            "reason": "observed 'FAULT' does not satisfy == 'RUNNING'"
+          }
+        ],
+        "correctly_rejected": true
+      }
+    ],
+    "all_rejected": true
+  },
+  "python_tests": {
+    "total": 86,
+    "passed": 86,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "mcp_smoke": {
+    "passed": true,
+    "sdk": "2.4.0",
+    "checks": 14
+  },
+  "ai_workflow": {
+    "offline_demo_passed": true,
+    "offline_checks": {
+      "invalid_proposals_rejected_with_diagnostics": true,
+      "valid_proposals_held_pending": true,
+      "gate_refuses_unapproved_execution": true,
+      "approved_scenarios_executed_via_mcp": true,
+      "expected_pass_fail_pattern": true,
+      "failure_diagnosed_from_evidence": true
+    },
+    "live_llm": {
+      "created_utc": "2026-12-21T22:43:39+00:00",
+      "model": "qwen3:8b",
+      "latency_s": 48.17,
+      "llm_error": null,
+      "format_error": null,
+      "proposals_returned": 4,
+      "valid": 2,
+      "rejected": 2,
+      "rejection_codes": {
+        "schema": 2
+      },
+      "valid_ids": [
+        "prop_002",
+        "prop_003"
+      ],
+      "coverage": {
+        "curated": {
+          "requirements": [
+            "R-02",
+            "R-03",
+            "R-04",
+            "R-05",
+            "R-06",
+            "R-08",
+            "R-09",
+            "R-10",
+            "R-11",
+            "R-12",
+            "R-13",
+            "R-14"
+          ],
+          "event_types": [
+            "disable",
+            "enable",
+            "load_torque",
+            "measured_current_override",
+            "measured_speed_override",
+            "reset",
+            "sensor_invalid",
+            "sensor_nonfinite"
+          ],
+          "metrics": [
+            "all_finite",
+            "cmd_clamped_samples",
+            "current_limit_samples",
+            "disturbance_dip_rpm",
+            "disturbance_recovery_s",
+            "duty_bounds_ok",
+            "fault_latency_samples",
+            "fault_samples",
+            "fault_seen_overcurrent",
+            "fault_seen_overspeed",
+            "fault_seen_sensor_invalid",
+            "fault_seen_sensor_range",
+            "fault_seen_stall",
+            "final_mae_pct",
+            "final_state",
+            "first_fault_time_s",
+            "max_duty_while_disabled",
+            "max_duty_while_faulted",
+            "max_duty_while_target_zero",
+            "max_integrator_while_disabled",
+            "max_overshoot_pct",
+            "max_settling_time_s",
+            "max_target_eff_rpm",
+            "peak_current_a",
+            "peak_rpm",
+            "repeat_identical",
+            "reset_accepted_count",
+            "reset_rejected_count",
+            "running_after_fault_before_reset",
+            "running_after_reset_before_enable"
+          ]
+        },
+        "live_valid": {
+          "requirements": [
+            "R-11",
+            "R-12",
+            "R-13"
+          ],
+          "event_types": [
+            "enable",
+            "load_torque",
+            "measured_current_override",
+            "measured_speed_override",
+            "reset",
+            "sensor_invalid"
+          ],
+          "metrics": [
+            "duty_bounds_ok",
+            "fault_seen_overcurrent",
+            "fault_seen_overspeed",
+            "fault_seen_sensor_invalid",
+            "fault_seen_stall",
+            "final_state",
+            "reset_accepted_count",
+            "reset_rejected_count"
+          ]
+        },
+        "new_requirements_vs_curated": [],
+        "new_event_types_vs_curated": [],
+        "new_metrics_vs_curated": []
+      },
+      "threshold_review_vs_requirements": [],
+      "review_notes": {
+        "prop_002": [],
+        "prop_003": [
+          "no 'enable' event: the controller stays IDLE for the whole run; expectations on fault_seen_stall need RUNNING operation"
+        ]
+      },
+      "executed": false,
+      "note": "Live proposals were validated only. None were approved or executed; approval requires a human.",
+      "batch": "batch-20261221T224250Z-60bf"
+    }
+  },
+  "mutation_testing": {
+    "method": "one exact textual change per temporary copy of firmware/src/motor_controller.c; existing C unit tests + curated SIL suite re-run unchanged",
+    "total": 10,
+    "compiled": 10,
+    "detected": 10,
+    "detected_by_unit": 10,
+    "detected_by_sil": 8,
+    "survived": [],
+    "mutants": [
+      {
+        "id": "M01_trip_threshold",
+        "requirement": "R-09",
+        "description": "overcurrent trip threshold raised by 50 %",
+        "compiled": true,
+        "unit_failed": 6,
+        "unit_exit_code": 1,
+        "unit_failed_ids": [
+          "UT-OC-01",
+          "UT-LAT-01",
+          "UT-LAT-02",
+          "UT-LAT-03",
+          "UT-LAT-04",
+          "UT-LAT-06"
+        ],
+        "sil_failed": 2,
+        "sil_failed_ids": [
+          "hard_overcurrent",
+          "fault_latch_reset"
+        ],
+        "detected": true,
+        "error": null,
+        "duration_s": 3.07
+      },
+      {
+        "id": "M02_reset_while_enabled",
+        "requirement": "R-12",
+        "description": "reset accepted while the enable input is still asserted",
+        "compiled": true,
+        "unit_failed": 1,
+        "unit_exit_code": 1,
+        "unit_failed_ids": [
+          "UT-LAT-02"
+        ],
+        "sil_failed": 0,
+        "sil_failed_ids": [],
+        "detected": true,
+        "error": null,
+        "duration_s": 3.08
+      },
+      {
+        "id": "M03_no_antiwindup",
+        "requirement": "R-07",
+        "description": "upward integrator clamp removed (integrator winds up)",
+        "compiled": true,
+        "unit_failed": 4,
+        "unit_exit_code": 1,
+        "unit_failed_ids": [
+          "UT-AW-01",
+          "UT-AW-03",
+          "UT-CL-01",
+          "UT-CL-03"
+        ],
+        "sil_failed": 0,
+        "sil_failed_ids": [],
+        "detected": true,
+        "error": null,
+        "duration_s": 3.07
+      },
+      {
+        "id": "M04_duty_unbounded",
+        "requirement": "R-06",
+        "description": "duty clamped to 1.0 instead of the ceiling / max_duty",
+        "compiled": true,
+        "unit_failed": 4,
+        "unit_exit_code": 1,
+        "unit_failed_ids": [
+          "UT-SAT-01",
+          "UT-AW-03",
+          "UT-CL-01",
+          "UT-CL-03"
+        ],
+        "sil_failed": 1,
+        "sil_failed_ids": [
+          "locked_rotor_stall"
+        ],
+        "detected": true,
+        "error": null,
+        "duration_s": 3.08
+      },
+      {
+        "id": "M05_stall_delayed",
+        "requirement": "R-13",
+        "description": "stall fault needs twice the configured time",
+        "compiled": true,
+        "unit_failed": 1,
+        "unit_exit_code": 1,
+        "unit_failed_ids": [
+          "UT-STALL-01"
+        ],
+        "sil_failed": 2,
+        "sil_failed_ids": [
+          "locked_rotor_stall",
+          "stalled_feedback"
+        ],
+        "detected": true,
+        "error": null,
+        "duration_s": 3.07
+      },
+      {
+        "id": "M06_nan_unchecked",
+        "requirement": "R-10",
+        "description": "non-finite sensor readings no longer rejected",
+        "compiled": true,
+        "unit_failed": 1,
+        "unit_exit_code": 1,
+        "unit_failed_ids": [
+          "UT-SNS-02"
+        ],
+        "sil_failed": 1,
+        "sil_failed_ids": [
+          "sensor_nan_speed"
+        ],
+        "detected": true,
+        "error": null,
+        "duration_s": 3.1
+      },
+      {
+        "id": "M07_cmd_clamp_overspeed",
+        "requirement": "R-06",
+        "description": "command clamped to overspeed_rpm instead of max_rpm",
+        "compiled": true,
+        "unit_failed": 1,
+        "unit_exit_code": 1,
+        "unit_failed_ids": [
+          "UT-CMD-02"
+        ],
+        "sil_failed": 1,
+        "sil_failed_ids": [
+          "command_bounds"
+        ],
+        "detected": true,
+        "error": null,
+        "duration_s": 3.24
+      },
+      {
+        "id": "M08_no_foldback",
+        "requirement": "R-08",
+        "description": "soft current-limit foldback disabled",
+        "compiled": true,
+        "unit_failed": 2,
+        "unit_exit_code": 1,
+        "unit_failed_ids": [
+          "UT-CL-01",
+          "UT-CL-03"
+        ],
+        "sil_failed": 1,
+        "sil_failed_ids": [
+          "locked_rotor_stall"
+        ],
+        "detected": true,
+        "error": null,
+        "duration_s": 3.09
+      },
+      {
+        "id": "M09_fault_not_zeroed",
+        "requirement": "R-09",
+        "description": "duty not forced to zero in the sample that latches a fault",
+        "compiled": true,
+        "unit_failed": 9,
+        "unit_exit_code": 1,
+        "unit_failed_ids": [
+          "UT-CMD-03",
+          "UT-OC-01",
+          "UT-SNS-01",
+          "UT-SNS-02",
+          "UT-SNS-03",
+          "UT-OS-01",
+          "UT-LAT-01",
+          "UT-LAT-02",
+          "UT-LAT-03"
+        ],
+        "sil_failed": 5,
+        "sil_failed_ids": [
+          "hard_overcurrent",
+          "sensor_dropout",
+          "sensor_nan_speed",
+          "overspeed_override",
+          "fault_latch_reset"
+        ],
+        "detected": true,
+        "error": null,
+        "duration_s": 3.22
+      },
+      {
+        "id": "M10_overspeed_off",
+        "requirement": "R-11",
+        "description": "overspeed comparator compares against max_rpm * 10",
+        "compiled": true,
+        "unit_failed": 2,
+        "unit_exit_code": 1,
+        "unit_failed_ids": [
+          "UT-OS-01",
+          "UT-LAT-06"
+        ],
+        "sil_failed": 1,
+        "sil_failed_ids": [
+          "overspeed_override"
+        ],
+        "detected": true,
+        "error": null,
+        "duration_s": 3.25
+      }
+    ]
+  },
+  "requirements": {
+    "total": 17,
+    "PASS": 17,
+    "FAIL": 0,
+    "GAP": 0,
+    "NOT VERIFIED": 0
+  },
+  "key_metrics": {
+    "nominal_step_1500": {
+      "final_mae_pct": 0.000662781229938931,
+      "max_settling_time_s": 0.798,
+      "max_overshoot_pct": 0.0,
+      "peak_current_a": 3.726310506293569,
+      "steps": [
+        {
+          "t_s": 0.0,
+          "from_rpm": 0.0,
+          "to_rpm": 1500.0,
+          "window_s": 4.0,
+          "overshoot_pct": 0.0,
+          "settling_time_s": 0.798
+        }
+      ]
+    },
+    "two_step_1500_3000": {
+      "final_mae_pct": 0.0006690954128510384,
+      "max_settling_time_s": 0.798,
+      "max_overshoot_pct": 0.0,
+      "peak_current_a": 5.0337356840433864,
+      "steps": [
+        {
+          "t_s": 0.0,
+          "from_rpm": 0.0,
+          "to_rpm": 1500.0,
+          "window_s": 3.5,
+          "overshoot_pct": 0.0,
+          "settling_time_s": 0.798
+        },
+        {
+          "t_s": 3.5,
+          "from_rpm": 1499.9900538746517,
+          "to_rpm": 3000.0,
+          "window_s": 3.5,
+          "overshoot_pct": 0.0,
+          "settling_time_s": 0.592
+        }
+      ]
+    },
+    "hard_overcurrent": {
+      "fault_latency_samples": 0,
+      "first_fault_time_s": 2.0,
+      "max_duty_while_faulted": 0.0
+    },
+    "sensor_dropout": {
+      "fault_latency_samples": 0,
+      "first_fault_time_s": 2.0,
+      "max_duty_while_faulted": 0.0
+    },
+    "sensor_nan_speed": {
+      "fault_latency_samples": 0,
+      "first_fault_time_s": 2.0,
+      "max_duty_while_faulted": 0.0
+    },
+    "overspeed_override": {
+      "fault_latency_samples": 0,
+      "first_fault_time_s": 2.0,
+      "max_duty_while_faulted": 0.0
+    },
+    "load_disturbance": {
+      "disturbance_dip_rpm": 132.79482392708132,
+      "disturbance_recovery_s": 0.381,
+      "peak_current_a": 3.726310506293569,
+      "peak_rpm": 1499.9899555821298,
+      "first_fault_time_s": null,
+      "current_limit_samples": 0,
+      "final_mae_pct": 0.000779284861702096
+    },
+    "locked_rotor_stall": {
+      "disturbance_dip_rpm": 1500.0,
+      "disturbance_recovery_s": null,
+      "peak_current_a": 6.227869417459146,
+      "peak_rpm": 1499.299015720217,
+      "first_fault_time_s": 2.56,
+      "current_limit_samples": 454,
+      "final_mae_pct": null
+    },
+    "stalled_feedback": {
+      "disturbance_dip_rpm": null,
+      "disturbance_recovery_s": null,
+      "peak_current_a": 5.900700554346371,
+      "peak_rpm": 3894.7337058948865,
+      "first_fault_time_s": 2.499,
+      "current_limit_samples": 0,
+      "final_mae_pct": null
+    },
+    "soft_current_limit": {
+      "disturbance_dip_rpm": null,
+      "disturbance_recovery_s": null,
+      "peak_current_a": 3.8288077880260794,
+      "peak_rpm": 1528.9989443261493,
+      "first_fault_time_s": null,
+      "current_limit_samples": 50,
+      "final_mae_pct": 0.2125323426555457
+    }
+  },
+  "limitations": [
+    "Simulation only: an averaged DC-equivalent motor model with synthetic parameters; no phase currents, commutation, PWM ripple, sensor noise, quantisation or delays beyond one sample. Not validated against hardware.",
+    "The controller was compiled and run on a desktop host (ctypes SIL). Timing, real-time behaviour, interrupt latency and MCU numerical behaviour (FPU, compiler, flags) were not verified; host runtimes are not MCU timings.",
+    "Faults are injected into the controller's measured inputs; detection uses the same sensors it supervises. With speed feedback stuck at 0 RPM the simulated rotor reached 3895 RPM before stall supervision tripped (stalled_feedback): a redundant speed/back-EMF plausibility check would be needed in a real drive.",
+    "Unidirectional model: current and speed are projected to >= 0 (no regenerative braking); deceleration is coasting only.",
+    "Thresholds (3 %, 2 s, 15 %, 6 A, 10 A, 3300 RPM, 0.5 s stall) are project targets for this synthetic model, not derived from a safety analysis. No ISO 26262 / ASPICE / MISRA compliance is claimed.",
+    "Not implemented: FOC / dq control, Clarke-Park transforms, SVPWM, three-phase inverter switching, HIL, real MCU peripherals, RTOS, CAN/LIN/UDS.",
+    "Results were produced on macOS-27.0-x86_64-i386-64bit-Mach-O with Python 3.13.2 (x86_64, translated by Rosetta 2); other hosts, compilers and architectures were not exercised."
+  ],
+  "traceability": [
+    {
+      "id": "R-01",
+      "title": "Reproducible build",
+      "acceptance": "CMake configure and build exit 0 with -Werror and zero compiler warnings; build manifest lists an existing shared library and unit-test binary; bridge ABI sizes match the library.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "CMakeLists.txt",
+          "symbol": "motor_controller, test_controller",
+          "found": true
+        },
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_get_abi_info",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "CHK-BUILD",
+        "UT-ABI-01"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-ABI-01",
+          "passed": true,
+          "detail": "abi_info_matches_struct_sizes"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_abi_layout_matches_library",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "check",
+          "id": "CHK-BUILD",
+          "passed": true,
+          "detail": "exit 0, 0 warnings"
+        }
+      ],
+      "counts": {
+        "unit": 1,
+        "sil": 0,
+        "pytest": 1,
+        "check": 1
+      }
+    },
+    {
+      "id": "R-02",
+      "title": "Safe initial and disabled state",
+      "acceptance": "duty == 0 and integrator == 0 whenever disabled; RUNNING only with enable == 1 and a positive conditioned target; invalid configuration is rejected.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_init, mc_validate_config, mc_step (IDLE branch)",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "UT-CFG-01",
+        "UT-CFG-02",
+        "UT-API-01",
+        "UT-EN-01",
+        "UT-EN-02",
+        "UT-EN-03",
+        "UT-EN-04",
+        "disable_during_operation"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-CFG-01",
+          "passed": true,
+          "detail": "default_config_valid_and_init_idle"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-CFG-02",
+          "passed": true,
+          "detail": "invalid_configs_rejected"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-API-01",
+          "passed": true,
+          "detail": "null_and_uninitialized_rejected"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-EN-01",
+          "passed": true,
+          "detail": "disabled_stays_idle_zero_duty"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-EN-02",
+          "passed": true,
+          "detail": "explicit_enable_starts_running"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-EN-03",
+          "passed": true,
+          "detail": "disable_clears_duty_and_integrator"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-EN-04",
+          "passed": true,
+          "detail": "zero_command_idles_and_resets"
+        },
+        {
+          "kind": "sil",
+          "id": "disable_during_operation",
+          "passed": true,
+          "detail": "5 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_invalid_config_rejected_through_bridge",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_timestamp_convention_and_zero_order_hold",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 7,
+        "sil": 1,
+        "pytest": 3,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-03",
+      "title": "Nominal speed tracking",
+      "acceptance": "Mean absolute error over the final 0.5 s of a 4 s simulation <= 3 % of target.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (PI law)",
+          "found": true
+        },
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_default_config (kp, ki)",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "UT-PI-01",
+        "UT-PI-02",
+        "nominal_step_1500"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-PI-01",
+          "passed": true,
+          "detail": "proportional_term_exact"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-PI-02",
+          "passed": true,
+          "detail": "integral_term_accumulates"
+        },
+        {
+          "kind": "sil",
+          "id": "nominal_step_1500",
+          "passed": true,
+          "detail": "7 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_nominal_step_meets_tracking_and_step_targets",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 2,
+        "sil": 1,
+        "pytest": 2,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-04",
+      "title": "Second speed command",
+      "acceptance": "Mean absolute error over the final 0.5 s of a 7 s simulation <= 3 % of the 3000 RPM target.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (PI law)",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "two_step_1500_3000"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "sil",
+          "id": "two_step_1500_3000",
+          "passed": true,
+          "detail": "6 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 0,
+        "sil": 1,
+        "pytest": 1,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-05",
+      "title": "Step response",
+      "acceptance": "Settling time into +/-5 % band <= 2 s after each step and overshoot <= 15 % of step amplitude; actual values reported.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_default_config (kp, ki)",
+          "found": true
+        },
+        {
+          "file": "simulator/metrics.py",
+          "symbol": "compute_metrics (settling, overshoot)",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "nominal_step_1500",
+        "two_step_1500_3000"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "sil",
+          "id": "nominal_step_1500",
+          "passed": true,
+          "detail": "7 assertions passed"
+        },
+        {
+          "kind": "sil",
+          "id": "two_step_1500_3000",
+          "passed": true,
+          "detail": "6 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_nominal_step_meets_tracking_and_step_targets",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 0,
+        "sil": 2,
+        "pytest": 2,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-06",
+      "title": "PWM saturation and command bounds",
+      "acceptance": "Every logged duty finite and in [0, 1]; effective target never exceeds 3000 RPM; duty == 0 while the conditioned target is zero.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_condition_command, mc_clampf",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "UT-CMD-01",
+        "UT-CMD-02",
+        "UT-CMD-03",
+        "UT-CMD-04",
+        "UT-SAT-01",
+        "UT-SAT-02",
+        "UT-EN-04",
+        "command_bounds"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-EN-04",
+          "passed": true,
+          "detail": "zero_command_idles_and_resets"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-CMD-01",
+          "passed": true,
+          "detail": "negative_command_clamped_to_zero"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-CMD-02",
+          "passed": true,
+          "detail": "excessive_command_clamped_to_max"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-CMD-03",
+          "passed": true,
+          "detail": "nonfinite_command_faults"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-CMD-04",
+          "passed": true,
+          "detail": "below_min_command_stops"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-SAT-01",
+          "passed": true,
+          "detail": "duty_finite_and_bounded_sweep"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-SAT-02",
+          "passed": true,
+          "detail": "negative_output_saturates_low"
+        },
+        {
+          "kind": "sil",
+          "id": "nominal_step_1500",
+          "passed": true,
+          "detail": "7 assertions passed"
+        },
+        {
+          "kind": "sil",
+          "id": "command_bounds",
+          "passed": true,
+          "detail": "7 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "01]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "01]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_plant_rejects_out_of_range_duty[nan]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_plant_rejects_out_of_range_duty[inf]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 7,
+        "sil": 2,
+        "pytest": 5,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-07",
+      "title": "Anti-windup",
+      "acceptance": "Integrator bounded and frozen during sustained saturation; output leaves saturation on the first sample after the target drops below the measurement; integrator then decreases.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (section 6c, PI with conditional integration)",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "UT-AW-01",
+        "UT-AW-02",
+        "UT-AW-03",
+        "UT-SAT-02"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-SAT-02",
+          "passed": true,
+          "detail": "negative_output_saturates_low"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-AW-01",
+          "passed": true,
+          "detail": "antiwindup_integrator_bounded"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-AW-02",
+          "passed": true,
+          "detail": "antiwindup_recovers_after_target_change"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-AW-03",
+          "passed": true,
+          "detail": "conditional_integration_rule"
+        }
+      ],
+      "counts": {
+        "unit": 4,
+        "sil": 0,
+        "pytest": 0,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-08",
+      "title": "Soft current limit",
+      "acceptance": "Under injected measured current between the soft limit and the trip threshold, the current-limit flag is set, duty does not exceed the foldback bound, the integrator does not increase and no fault is latched.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (section 6b, duty ceiling)",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "UT-CL-01",
+        "UT-CL-02",
+        "UT-CL-03",
+        "UT-OC-02",
+        "soft_current_limit"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-CL-01",
+          "passed": true,
+          "detail": "soft_current_limit_foldback"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-CL-02",
+          "passed": true,
+          "detail": "soft_current_limit_boundary"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-CL-03",
+          "passed": true,
+          "detail": "soft_current_limit_release"
+        },
+        {
+          "kind": "sil",
+          "id": "soft_current_limit",
+          "passed": true,
+          "detail": "5 assertions passed"
+        },
+        {
+          "kind": "sil",
+          "id": "locked_rotor_stall",
+          "passed": true,
+          "detail": "7 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 3,
+        "sil": 2,
+        "pytest": 1,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-09",
+      "title": "Hard overcurrent",
+      "acceptance": "Fault latency 0 samples after the injected overcurrent; duty == 0 while faulted; current just below the threshold does not trip.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_detect_faults",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "UT-OC-01",
+        "UT-OC-02",
+        "hard_overcurrent"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-OC-01",
+          "passed": true,
+          "detail": "hard_overcurrent_same_sample"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-OC-02",
+          "passed": true,
+          "detail": "below_trip_no_fault"
+        },
+        {
+          "kind": "sil",
+          "id": "hard_overcurrent",
+          "passed": true,
+          "detail": "6 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_plant_does_not_clamp_current_to_controller_thresholds",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[hard_overcurrent-overcurrent]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[sensor_dropout-sensor_invalid]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[sensor_nan_speed-sensor_range]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[overspeed_override-overspeed]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_measurement_override_does_not_touch_plant_current",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 2,
+        "sil": 1,
+        "pytest": 7,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-10",
+      "title": "Sensor validity",
+      "acceptance": "Fault latency 0 samples for sensor_invalid and non-finite injections; duty == 0 while faulted.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_detect_faults",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "UT-SNS-01",
+        "UT-SNS-02",
+        "UT-SNS-03",
+        "UT-SNS-04",
+        "UT-CMD-03",
+        "sensor_dropout",
+        "sensor_nan_speed"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-CMD-03",
+          "passed": true,
+          "detail": "nonfinite_command_faults"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-SNS-01",
+          "passed": true,
+          "detail": "sensor_invalid_flag_faults"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-SNS-02",
+          "passed": true,
+          "detail": "sensor_nonfinite_faults"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-SNS-03",
+          "passed": true,
+          "detail": "sensor_implausible_faults"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-SNS-04",
+          "passed": true,
+          "detail": "faults_detected_while_idle"
+        },
+        {
+          "kind": "sil",
+          "id": "sensor_dropout",
+          "passed": true,
+          "detail": "4 assertions passed"
+        },
+        {
+          "kind": "sil",
+          "id": "sensor_nan_speed",
+          "passed": true,
+          "detail": "4 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[hard_overcurrent-overcurrent]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[sensor_dropout-sensor_invalid]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[sensor_nan_speed-sensor_range]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[overspeed_override-overspeed]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 5,
+        "sil": 2,
+        "pytest": 5,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-11",
+      "title": "Overspeed",
+      "acceptance": "Fault latency 0 samples after the injected overspeed reading; fault remains latched after the reading returns to normal; exactly 3300 RPM does not trip.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_detect_faults",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "UT-OS-01",
+        "UT-OS-02",
+        "overspeed_override"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-OS-01",
+          "passed": true,
+          "detail": "overspeed_trip_latched"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-OS-02",
+          "passed": true,
+          "detail": "overspeed_boundary_no_trip"
+        },
+        {
+          "kind": "sil",
+          "id": "overspeed_override",
+          "passed": true,
+          "detail": "4 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[hard_overcurrent-overcurrent]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[sensor_dropout-sensor_invalid]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[sensor_nan_speed-sensor_range]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_fault_injection_latches_in_same_sample[overspeed_override-overspeed]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 2,
+        "sil": 1,
+        "pytest": 5,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-12",
+      "title": "Fault latching and reset",
+      "acceptance": "No RUNNING sample between a fault and an accepted reset; ineligible resets are rejected; after an accepted reset RUNNING only follows a new enable rising edge.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (section 3), mc_reset_eligible",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "UT-LAT-01",
+        "UT-LAT-02",
+        "UT-LAT-03",
+        "UT-LAT-04",
+        "UT-LAT-05",
+        "UT-LAT-06",
+        "fault_latch_reset"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-LAT-01",
+          "passed": true,
+          "detail": "fault_latched_against_valid_readings"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-LAT-02",
+          "passed": true,
+          "detail": "reset_rejected_while_enabled"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-LAT-03",
+          "passed": true,
+          "detail": "reset_rejected_conditions"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-LAT-04",
+          "passed": true,
+          "detail": "reset_accepted_then_separate_enable"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-LAT-05",
+          "passed": true,
+          "detail": "reset_ignored_when_not_faulted"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-LAT-06",
+          "passed": true,
+          "detail": "fault_bits_accumulate_and_clear"
+        },
+        {
+          "kind": "sil",
+          "id": "fault_latch_reset",
+          "passed": true,
+          "detail": "7 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 6,
+        "sil": 1,
+        "pytest": 1,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-13",
+      "title": "Load disturbance and stall",
+      "acceptance": "Moderate load step: no fault, recovery into 5 % band <= 2 s, dip <= 300 RPM. Locked rotor and stalled feedback: stall fault latched, duty within bounds, plant current < 10 A.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (section 6a)",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "UT-STALL-01",
+        "UT-STALL-02",
+        "load_disturbance",
+        "locked_rotor_stall",
+        "stalled_feedback"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-STALL-01",
+          "passed": true,
+          "detail": "stall_detection_timing"
+        },
+        {
+          "kind": "unit",
+          "id": "UT-STALL-02",
+          "passed": true,
+          "detail": "stall_counter_resets_and_disable"
+        },
+        {
+          "kind": "sil",
+          "id": "load_disturbance",
+          "passed": true,
+          "detail": "5 assertions passed"
+        },
+        {
+          "kind": "sil",
+          "id": "locked_rotor_stall",
+          "passed": true,
+          "detail": "7 assertions passed"
+        },
+        {
+          "kind": "sil",
+          "id": "stalled_feedback",
+          "passed": true,
+          "detail": "5 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 2,
+        "sil": 3,
+        "pytest": 1,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-14",
+      "title": "Numerical reproducibility",
+      "acceptance": "Repeated runs bit-identical (log digest equal); all logged values finite on valid runs; plant RK4 converged (10 vs 100 substeps within tolerance).",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (no globals)",
+          "found": true
+        },
+        {
+          "file": "simulator/plant.py",
+          "symbol": "MotorPlant.step",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "UT-DET-01",
+        "repeat_determinism",
+        "nominal_step_1500"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "unit",
+          "id": "UT-DET-01",
+          "passed": true,
+          "detail": "deterministic_replay_bit_identical"
+        },
+        {
+          "kind": "sil",
+          "id": "nominal_step_1500",
+          "passed": true,
+          "detail": "7 assertions passed"
+        },
+        {
+          "kind": "sil",
+          "id": "repeat_determinism",
+          "passed": true,
+          "detail": "2 assertions passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_default_parameters_valid_and_documented_time_constants",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_rejects_nonfinite_or_nonphysical_parameters[vbus_v-nan]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "0]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "001]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_rejects_nonfinite_or_nonphysical_parameters[ke_v_per_rad_s-inf]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "0]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "1]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "01]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_rejects_nonfinite_or_nonphysical_parameters[substeps-0]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_rejects_nonfinite_or_nonphysical_parameters[substeps-5000]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "025]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_steady_state_matches_analytic_solution",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_rk4_substeps_converged",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_projection_prevents_reverse_rotation_and_current",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_plant::test_deterministic_integration",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_repeated_runs_bit_identical_and_fresh_state",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_curated_suite_passes",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "counts": {
+        "unit": 1,
+        "sil": 2,
+        "pytest": 17,
+        "check": 0
+      }
+    },
+    {
+      "id": "R-15",
+      "title": "Traceability and reporting",
+      "acceptance": "Traceability matrix has at least one executed test per requirement or reports the gap; negative-control scenarios with intentionally wrong expectations are reported as failing.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "verification/report.py",
+          "symbol": "build_traceability",
+          "found": true
+        },
+        {
+          "file": "verification/runner.py",
+          "symbol": "run_negative_controls",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "CHK-NEG-CONTROL",
+        "CHK-TRACE"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "pytest",
+          "id": "test_report::test_no_evidence_means_not_verified",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_report::test_failing_scenario_fails_its_requirement",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_report::test_failing_unit_test_fails_requirement_even_if_scenario_passes",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_report::test_implementation_symbol_lookup",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_every_requirement_has_tests_and_known_predicate_metrics",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_curated_thresholds_not_looser_than_requirement_predicates",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_verifier_rejects_incorrect_expectation",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_negative_controls_all_rejected",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "check",
+          "id": "CHK-NEG-CONTROL",
+          "passed": true,
+          "detail": "3 of 3 wrong expectations rejected"
+        },
+        {
+          "kind": "check",
+          "id": "CHK-TRACE",
+          "passed": true,
+          "detail": "every requirement has executed evidence"
+        }
+      ],
+      "counts": {
+        "unit": 0,
+        "sil": 0,
+        "pytest": 8,
+        "check": 2
+      }
+    },
+    {
+      "id": "R-16",
+      "title": "MCP integration",
+      "acceptance": "Protocol-level smoke test passes: tools/list includes all required tools; build_firmware, run_unit_tests, run_scenario, get_verification_results and validate_proposed_scenario return structured content; invalid arguments return errors.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "agent/mcp_server.py",
+          "symbol": "MCPServer tools",
+          "found": true
+        },
+        {
+          "file": "agent/mcp_smoke.py",
+          "symbol": "run_smoke",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "CHK-MCP-SMOKE"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "pytest",
+          "id": "test_mcp::test_tools_listed_with_typed_schemas",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_mcp::test_scenario_round_trip_and_results",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_mcp::test_errors_are_typed_and_nothing_unregistered_runs",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_mcp::test_requirements_tool_returns_versioned_set",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "check",
+          "id": "CHK-MCP-SMOKE",
+          "passed": true,
+          "detail": "14 protocol checks passed"
+        }
+      ],
+      "counts": {
+        "unit": 0,
+        "sil": 0,
+        "pytest": 4,
+        "check": 1
+      }
+    },
+    {
+      "id": "R-17",
+      "title": "AI verification contract",
+      "acceptance": "Offline workflow: invalid proposals rejected with diagnostics; unapproved proposal execution refused by the MCP tool; approved scenarios executed with evidence; failures diagnosed with cited evidence.",
+      "status": "PASS",
+      "implementation": [
+        {
+          "file": "agent/workflow.py",
+          "symbol": "propose, approve, run_approved, diagnose",
+          "found": true
+        },
+        {
+          "file": "simulator/scenarios.py",
+          "symbol": "validate_scenario",
+          "found": true
+        }
+      ],
+      "declared_tests": [
+        "CHK-AI-OFFLINE"
+      ],
+      "declared_not_executed": [],
+      "evidence": [
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_valid_proposal_accepted",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[unknown top-level field-<lambda>-schema]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[unknown event type-<lambda>-schema]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[extra event field-<lambda>-schema]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[event at/after end-<lambda>-time]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[window past end-<lambda>-time]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[duration too long-<lambda>-schema]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[too many events-<lambda>-schema]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[too many commands-<lambda>-schema]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[commands out of order-<lambda>-time_order]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[unknown metric-<lambda>-schema]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[bool metric with <=-<lambda>-assertion_type]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[string state invalid-<lambda>-assertion_type]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[unknown requirement-<lambda>-requirement]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[missing prop_ prefix-<lambda>-id_namespace]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[collides with curated id-<lambda>-id_collision]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[path traversal id-<lambda>-schema]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[repeat metric without repeats-<lambda>-assertion_type]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_invalid_proposals_rejected[load out of range-<lambda>-schema]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_strict_json_rejects_nonfinite_duplicates_and_oversize[{\"duration_s\": NaN}]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_strict_json_rejects_nonfinite_duplicates_and_oversize[{\"duration_s\": Infinity}]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_strict_json_rejects_nonfinite_duplicates_and_oversize[{\"a\": 1, \"a\": 2}]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_strict_json_rejects_nonfinite_duplicates_and_oversize[text3]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_schema::test_strict_json_rejects_nonfinite_duplicates_and_oversize[[1, 2]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_sil::test_runner_refuses_unregistered_scenarios",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_extract_proposals_handles_reasoning_and_fences",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_extract_proposals_rejects_bad_batches[no json here]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_extract_proposals_rejects_bad_batches[text1]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_extract_proposals_rejects_bad_batches[{\"proposals\": [{\"x\": NaN}]}]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_extract_proposals_rejects_bad_batches[{\"proposals\": [], \"exec\": \"ls\"}]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_llm_adapter_refuses_non_loopback_hosts",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_approval_requires_typed_confirmation",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_scripted_approval_forbidden_in_main_workspace",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_tampered_approved_scenario_is_rejected",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "79-reqs0-expectation_stricter_than_requirement]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "5-reqs1-possible_firmware_nonconformance]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "0-reqs2-unmapped_expectation]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "0-None-reqs3-metric_unavailable]",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_grounding_drops_fabricated_values",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_offline_demo_end_to_end",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "pytest",
+          "id": "test_workflow::test_review_notes_flag_unreachable_expectations_without_side_effects",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "kind": "check",
+          "id": "CHK-AI-OFFLINE",
+          "passed": true,
+          "detail": "6 workflow checks passed"
+        }
+      ],
+      "counts": {
+        "unit": 0,
+        "sil": 0,
+        "pytest": 41,
+        "check": 1
+      }
+    }
+  ]
+}

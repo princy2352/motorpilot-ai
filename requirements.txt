@@ -1,0 +1,7 @@
+# Direct dependencies, pinned to the versions verified in this repository (Python 3.13.2 x86_64 under Rosetta 2 on Apple-silicon macOS).
+# The MCP server targets the mcp 2.x API (mcp.server.mcpserver.MCPServer); mcp 1.x will not work.
+numpy==2.5.5
+matplotlib==3.11.2
+mcp==2.4.0
+jsonschema==4.26.0
+pytest==9.2.0

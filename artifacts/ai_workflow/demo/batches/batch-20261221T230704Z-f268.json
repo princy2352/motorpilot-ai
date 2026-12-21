@@ -1,0 +1,77 @@
+{
+  "batch_id": "batch-20261221T230704Z-f268",
+  "workspace": "demo",
+  "created_utc": "2026-12-21T23:07:04+00:00",
+  "source": "offline",
+  "model": null,
+  "latency_s": null,
+  "llm_error": null,
+  "accepted_as_valid": [
+    {
+      "id": "prop_low_speed_500",
+      "pending_file": "artifacts/ai_workflow/demo/pending/prop_low_speed_500.json"
+    },
+    {
+      "id": "prop_load_step_at_3000",
+      "pending_file": "artifacts/ai_workflow/demo/pending/prop_load_step_at_3000.json"
+    },
+    {
+      "id": "prop_fast_settling_2000",
+      "pending_file": "artifacts/ai_workflow/demo/pending/prop_fast_settling_2000.json"
+    }
+  ],
+  "rejected": [
+    {
+      "index": 3,
+      "id": "prop_shell_injection",
+      "diagnostics": [
+        {
+          "path": "$.events[0].type",
+          "message": "'shell_exec' is not one of ['enable', 'disable', 'reset', 'sensor_invalid', 'sensor_nonfinite', 'measured_current_override', 'measured_speed_override', 'load_torque']",
+          "code": "schema"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "nominal_step_1500",
+      "diagnostics": [
+        {
+          "path": "$.id",
+          "message": "proposal ids must start with 'prop_'",
+          "code": "id_namespace"
+        },
+        {
+          "path": "$.id",
+          "message": "id 'nominal_step_1500' is already registered; existing cases cannot be overwritten",
+          "code": "id_collision"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "prop_out_of_bounds",
+      "diagnostics": [
+        {
+          "path": "$.assertions[0].metric",
+          "message": "'secret_metric' is not one of ['mae_rpm', 'rmse_rpm', 'final_mae_rpm', 'final_mae_pct', 'max_overshoot_pct', 'max_settling_time_s', 'unsettled_steps', 'peak_current_a', 'peak_rpm', 'final_rpm', 'final_duty', 'max_duty', 'fault_samples', 'first_fault_time_s', 'fault_latency_samples', 'current_limit_s",
+          "code": "schema"
+        },
+        {
+          "path": "$.duration_s",
+          "message": "60.0 is greater than the maximum of 20.0",
+          "code": "schema"
+        },
+        {
+          "path": "$.events[0].time_s",
+          "message": "70.0 is greater than the maximum of 20.0",
+          "code": "schema"
+        }
+      ]
+    }
+  ],
+  "format_error": null,
+  "prompt_file": "artifacts/ai_workflow/demo/prompts/generate_tests_batch-20261221T230704Z-f268.txt",
+  "label": "Deterministic fixture written by the project author for the offline demonstration. These are NOT outputs of a language model.",
+  "status": "validated"
+}

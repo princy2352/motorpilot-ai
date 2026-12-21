@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/motorpilot/scenario.schema.json",
+  "title": "MotorPilot AI SIL scenario",
+  "description": "Strict, versioned description of one software-in-the-loop scenario. Times are seconds from simulation start and are quantized to controller samples (dt = 0.001 s). Unknown fields are rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "duration_s", "commands", "events", "assertions", "requirement_ids"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"},
+    "title": {"type": "string", "minLength": 3, "maxLength": 120},
+    "description": {"type": "string", "maxLength": 1000},
+    "duration_s": {"type": "number", "minimum": 0.1, "maximum": 20.0},
+    "repeat_runs": {"type": "integer", "minimum": 1, "maximum": 3},
+    "initial": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rpm": {"type": "number", "minimum": 0, "maximum": 3000},
+        "current_a": {"type": "number", "minimum": 0, "maximum": 10},
+        "load_torque_nm": {"type": "number", "minimum": 0, "maximum": 0.5}
+      }
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["time_s", "rpm"],
+        "properties": {
+          "time_s": {"type": "number", "minimum": 0, "maximum": 20.0},
+          "rpm": {"type": "number", "minimum": -10000, "maximum": 10000}
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["time_s", "type"],
+        "properties": {
+          "type": {
+            "enum": ["enable", "disable", "reset", "sensor_invalid", "sensor_nonfinite",
+                     "measured_current_override", "measured_speed_override", "load_torque"]
+          }
+        },
+        "allOf": [
+          {"if": {"properties": {"type": {"enum": ["enable", "disable"]}}},
+           "then": {"additionalProperties": false,
+                    "properties": {"time_s": {"$ref": "#/$defs/time"}, "type": true}}},
+          {"if": {"properties": {"type": {"enum": ["reset", "sensor_invalid"]}}},
+           "then": {"additionalProperties": false,
+                    "properties": {"time_s": {"$ref": "#/$defs/time"}, "type": true,
+                                   "duration_s": {"$ref": "#/$defs/window"}}}},
+          {"if": {"properties": {"type": {"const": "sensor_nonfinite"}}},
+           "then": {"additionalProperties": false,
+                    "required": ["channel", "kind"],
+                    "properties": {"time_s": {"$ref": "#/$defs/time"}, "type": true,
+                                   "channel": {"enum": ["speed", "current"]},
+                                   "kind": {"enum": ["nan", "inf", "-inf"]},
+                                   "duration_s": {"$ref": "#/$defs/window"}}}},
+          {"if": {"properties": {"type": {"const": "measured_current_override"}}},
+           "then": {"additionalProperties": false,
+                    "required": ["value_a"],
+                    "properties": {"time_s": {"$ref": "#/$defs/time"}, "type": true,
+                                   "value_a": {"type": "number", "minimum": -50, "maximum": 300},
+                                   "duration_s": {"$ref": "#/$defs/window"}}}},
+          {"if": {"properties": {"type": {"const": "measured_speed_override"}}},
+           "then": {"additionalProperties": false,
+                    "required": ["value_rpm"],
+                    "properties": {"time_s": {"$ref": "#/$defs/time"}, "type": true,
+                                   "value_rpm": {"type": "number", "minimum": -25000, "maximum": 25000},
+                                   "duration_s": {"$ref": "#/$defs/window"}}}},
+          {"if": {"properties": {"type": {"const": "load_torque"}}},
+           "then": {"additionalProperties": false,
+                    "required": ["value_nm"],
+                    "properties": {"time_s": {"$ref": "#/$defs/time"}, "type": true,
+                                   "value_nm": {"type": "number", "minimum": 0, "maximum": 0.5}}}}
+        ]
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["metric", "op", "value"],
+        "properties": {
+          "metric": {"$ref": "#/$defs/metric"},
+          "op": {"enum": ["<=", "<", ">=", ">", "=="]},
+          "value": {"type": ["number", "boolean", "string"], "maxLength": 32},
+          "note": {"type": "string", "maxLength": 200}
+        }
+      }
+    },
+    "requirement_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 17,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^R-[0-9]{2}$"}
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{1,31}$"}
+    }
+  },
+  "$defs": {
+    "time": {"type": "number", "minimum": 0, "maximum": 20.0},
+    "window": {"type": "number", "minimum": 0.001, "maximum": 20.0},
+    "metric": {
+      "enum": [
+        "mae_rpm", "rmse_rpm", "final_mae_rpm", "final_mae_pct", "max_overshoot_pct",
+        "max_settling_time_s", "unsettled_steps", "peak_current_a", "peak_rpm", "final_rpm",
+        "final_duty", "max_duty", "fault_samples", "first_fault_time_s", "fault_latency_samples",
+        "current_limit_samples", "cmd_clamped_samples", "max_target_eff_rpm",
+        "reset_accepted_count", "reset_rejected_count", "max_duty_while_faulted",
+        "max_duty_while_disabled", "max_integrator_while_disabled", "max_duty_while_target_zero",
+        "disturbance_dip_rpm", "disturbance_recovery_s", "nonfinite_samples",
+        "duty_bounds_ok", "all_finite", "repeat_identical",
+        "fault_seen_sensor_invalid", "fault_seen_sensor_range", "fault_seen_overcurrent",
+        "fault_seen_overspeed", "fault_seen_command_invalid", "fault_seen_stall",
+        "running_after_fault_before_reset", "running_after_reset_before_enable",
+        "final_state"
+      ]
+    }
+  }
+}

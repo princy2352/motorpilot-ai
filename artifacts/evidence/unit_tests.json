@@ -1,0 +1,449 @@
+{
+  "success": true,
+  "exit_code": 0,
+  "binary": "build/bin/test_controller",
+  "duration_s": 0.169,
+  "summary": {
+    "type": "summary",
+    "tests": 39,
+    "passed": 39,
+    "failed": 0,
+    "checks": 105362
+  },
+  "output_consistent_with_exit_code": true,
+  "tests": [
+    {
+      "type": "test",
+      "id": "UT-ABI-01",
+      "name": "abi_info_matches_struct_sizes",
+      "requirements": [
+        "R-01"
+      ],
+      "result": "PASS",
+      "checks": 7,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-CFG-01",
+      "name": "default_config_valid_and_init_idle",
+      "requirements": [
+        "R-02"
+      ],
+      "result": "PASS",
+      "checks": 7,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-CFG-02",
+      "name": "invalid_configs_rejected",
+      "requirements": [
+        "R-02"
+      ],
+      "result": "PASS",
+      "checks": 72,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-API-01",
+      "name": "null_and_uninitialized_rejected",
+      "requirements": [
+        "R-02"
+      ],
+      "result": "PASS",
+      "checks": 9,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-EN-01",
+      "name": "disabled_stays_idle_zero_duty",
+      "requirements": [
+        "R-02"
+      ],
+      "result": "PASS",
+      "checks": 400,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-EN-02",
+      "name": "explicit_enable_starts_running",
+      "requirements": [
+        "R-02"
+      ],
+      "result": "PASS",
+      "checks": 5,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-EN-03",
+      "name": "disable_clears_duty_and_integrator",
+      "requirements": [
+        "R-02"
+      ],
+      "result": "PASS",
+      "checks": 7,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-EN-04",
+      "name": "zero_command_idles_and_resets",
+      "requirements": [
+        "R-02",
+        "R-06"
+      ],
+      "result": "PASS",
+      "checks": 6,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-CMD-01",
+      "name": "negative_command_clamped_to_zero",
+      "requirements": [
+        "R-06"
+      ],
+      "result": "PASS",
+      "checks": 6,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-CMD-02",
+      "name": "excessive_command_clamped_to_max",
+      "requirements": [
+        "R-06"
+      ],
+      "result": "PASS",
+      "checks": 6,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-CMD-03",
+      "name": "nonfinite_command_faults",
+      "requirements": [
+        "R-06",
+        "R-10"
+      ],
+      "result": "PASS",
+      "checks": 15,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-CMD-04",
+      "name": "below_min_command_stops",
+      "requirements": [
+        "R-06"
+      ],
+      "result": "PASS",
+      "checks": 8,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-PI-01",
+      "name": "proportional_term_exact",
+      "requirements": [
+        "R-03"
+      ],
+      "result": "PASS",
+      "checks": 30,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-PI-02",
+      "name": "integral_term_accumulates",
+      "requirements": [
+        "R-03"
+      ],
+      "result": "PASS",
+      "checks": 2,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-SAT-01",
+      "name": "duty_finite_and_bounded_sweep",
+      "requirements": [
+        "R-06"
+      ],
+      "result": "PASS",
+      "checks": 80007,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-SAT-02",
+      "name": "negative_output_saturates_low",
+      "requirements": [
+        "R-06",
+        "R-07"
+      ],
+      "result": "PASS",
+      "checks": 5,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-AW-01",
+      "name": "antiwindup_integrator_bounded",
+      "requirements": [
+        "R-07"
+      ],
+      "result": "PASS",
+      "checks": 20004,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-AW-02",
+      "name": "antiwindup_recovers_after_target_change",
+      "requirements": [
+        "R-07"
+      ],
+      "result": "PASS",
+      "checks": 203,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-AW-03",
+      "name": "conditional_integration_rule",
+      "requirements": [
+        "R-07"
+      ],
+      "result": "PASS",
+      "checks": 17,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-CL-01",
+      "name": "soft_current_limit_foldback",
+      "requirements": [
+        "R-08"
+      ],
+      "result": "PASS",
+      "checks": 352,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-CL-02",
+      "name": "soft_current_limit_boundary",
+      "requirements": [
+        "R-08"
+      ],
+      "result": "PASS",
+      "checks": 4,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-CL-03",
+      "name": "soft_current_limit_release",
+      "requirements": [
+        "R-08"
+      ],
+      "result": "PASS",
+      "checks": 54,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-OC-01",
+      "name": "hard_overcurrent_same_sample",
+      "requirements": [
+        "R-09"
+      ],
+      "result": "PASS",
+      "checks": 6,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-OC-02",
+      "name": "below_trip_no_fault",
+      "requirements": [
+        "R-09"
+      ],
+      "result": "PASS",
+      "checks": 4,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-SNS-01",
+      "name": "sensor_invalid_flag_faults",
+      "requirements": [
+        "R-10"
+      ],
+      "result": "PASS",
+      "checks": 4,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-SNS-02",
+      "name": "sensor_nonfinite_faults",
+      "requirements": [
+        "R-10"
+      ],
+      "result": "PASS",
+      "checks": 24,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-SNS-03",
+      "name": "sensor_implausible_faults",
+      "requirements": [
+        "R-10"
+      ],
+      "result": "PASS",
+      "checks": 15,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-SNS-04",
+      "name": "faults_detected_while_idle",
+      "requirements": [
+        "R-10"
+      ],
+      "result": "PASS",
+      "checks": 4,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-OS-01",
+      "name": "overspeed_trip_latched",
+      "requirements": [
+        "R-11"
+      ],
+      "result": "PASS",
+      "checks": 7,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-OS-02",
+      "name": "overspeed_boundary_no_trip",
+      "requirements": [
+        "R-11"
+      ],
+      "result": "PASS",
+      "checks": 2,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-LAT-01",
+      "name": "fault_latched_against_valid_readings",
+      "requirements": [
+        "R-12"
+      ],
+      "result": "PASS",
+      "checks": 3001,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-LAT-02",
+      "name": "reset_rejected_while_enabled",
+      "requirements": [
+        "R-12"
+      ],
+      "result": "PASS",
+      "checks": 4,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-LAT-03",
+      "name": "reset_rejected_conditions",
+      "requirements": [
+        "R-12"
+      ],
+      "result": "PASS",
+      "checks": 20,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-LAT-04",
+      "name": "reset_accepted_then_separate_enable",
+      "requirements": [
+        "R-12"
+      ],
+      "result": "PASS",
+      "checks": 11,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-LAT-05",
+      "name": "reset_ignored_when_not_faulted",
+      "requirements": [
+        "R-12"
+      ],
+      "result": "PASS",
+      "checks": 3,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-LAT-06",
+      "name": "fault_bits_accumulate_and_clear",
+      "requirements": [
+        "R-12"
+      ],
+      "result": "PASS",
+      "checks": 5,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-STALL-01",
+      "name": "stall_detection_timing",
+      "requirements": [
+        "R-13"
+      ],
+      "result": "PASS",
+      "checks": 1002,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-STALL-02",
+      "name": "stall_counter_resets_and_disable",
+      "requirements": [
+        "R-13"
+      ],
+      "result": "PASS",
+      "checks": 23,
+      "failed_checks": 0
+    },
+    {
+      "type": "test",
+      "id": "UT-DET-01",
+      "name": "deterministic_replay_bit_identical",
+      "requirements": [
+        "R-14"
+      ],
+      "result": "PASS",
+      "checks": 1,
+      "failed_checks": 0
+    }
+  ],
+  "stderr": ""
+}

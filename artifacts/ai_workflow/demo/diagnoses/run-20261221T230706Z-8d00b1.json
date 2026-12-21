@@ -1,0 +1,47 @@
+{
+  "run_id": "run-20261221T230706Z-8d00b1",
+  "mode": "offline-rules",
+  "created_utc": "2026-12-21T23:07:07+00:00",
+  "simulation_only": true,
+  "auto_applied_changes": false,
+  "findings": [
+    {
+      "scenario_id": "prop_fast_settling_2000",
+      "requirement_ids": [
+        "R-05"
+      ],
+      "metric": "max_settling_time_s",
+      "expected": "<= 0.3",
+      "observed": 0.792,
+      "unit": "s",
+      "requirement_predicates": [
+        {
+          "requirement_id": "R-05",
+          "metric": "max_settling_time_s",
+          "op": "<=",
+          "value": 2.0,
+          "satisfied_by_observed": true
+        }
+      ],
+      "classification": "expectation_stricter_than_requirement",
+      "recommendation": "The observed value satisfies the requirement acceptance R-05: max_settling_time_s <= 2.0 but not the proposed predicate. The reviewer should correct or justify the proposed expectation. This evidence does not indicate a firmware change.",
+      "context": {
+        "steps": [
+          {
+            "t_s": 0.0,
+            "from_rpm": 0.0,
+            "to_rpm": 2000.0,
+            "window_s": 4.0,
+            "overshoot_pct": 0.0,
+            "settling_time_s": 0.792
+          }
+        ]
+      },
+      "evidence": {
+        "results": "artifacts/runs/run-20261221T230706Z-8d00b1/results.json",
+        "csv": "artifacts/runs/run-20261221T230706Z-8d00b1/prop_fast_settling_2000.csv"
+      }
+    }
+  ],
+  "llm": null
+}

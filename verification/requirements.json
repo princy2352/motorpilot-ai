@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "document_version": "1.0.0",
+  "scope": "Simulation-only verification of a PI speed controller against a synthetic averaged motor model. No hardware, MCU or physical motor is involved. Thresholds apply only to the synthetic model in docs/assumptions.md.",
+  "predicate_note": "predicates are the machine-checkable SIL part of each acceptance criterion (metrics defined in simulator/metrics.py). Requirements verified by build/unit/MCP/AI checks have no SIL predicates. R-08 duty/integrator behaviour is checked by unit tests; its SIL predicate only requires that no fault is latched.",
+  "requirements": [
+    {
+      "id": "R-01",
+      "title": "Reproducible build",
+      "description": "The C controller compiles as C11 with strict warnings treated as errors, producing the shared library used by the SIL bridge and the native unit-test binary.",
+      "acceptance": "CMake configure and build exit 0 with -Werror and zero compiler warnings; build manifest lists an existing shared library and unit-test binary; bridge ABI sizes match the library.",
+      "predicates": [],
+      "implementation": [
+        {
+          "file": "CMakeLists.txt",
+          "symbol": "motor_controller, test_controller"
+        },
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_get_abi_info"
+        }
+      ],
+      "tests": [
+        "CHK-BUILD",
+        "UT-ABI-01"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-02",
+      "title": "Safe initial and disabled state",
+      "description": "After initialization the controller is IDLE with zero duty and zero integrator. Running requires an explicit enable; disabling forces zero duty and clears the integrator in the same call.",
+      "acceptance": "duty == 0 and integrator == 0 whenever disabled; RUNNING only with enable == 1 and a positive conditioned target; invalid configuration is rejected.",
+      "predicates": [
+        {
+          "metric": "max_duty_while_disabled",
+          "op": "==",
+          "value": 0
+        },
+        {
+          "metric": "max_integrator_while_disabled",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_init, mc_validate_config, mc_step (IDLE branch)"
+        }
+      ],
+      "tests": [
+        "UT-CFG-01",
+        "UT-CFG-02",
+        "UT-API-01",
+        "UT-EN-01",
+        "UT-EN-02",
+        "UT-EN-03",
+        "UT-EN-04",
+        "disable_during_operation"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-03",
+      "title": "Nominal speed tracking",
+      "description": "A 1500 RPM step from standstill under the nominal 0.02 N m load is tracked.",
+      "acceptance": "Mean absolute error over the final 0.5 s of a 4 s simulation <= 3 % of target.",
+      "predicates": [
+        {
+          "metric": "final_mae_pct",
+          "op": "<=",
+          "value": 3.0
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (PI law)"
+        },
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_default_config (kp, ki)"
+        }
+      ],
+      "tests": [
+        "UT-PI-01",
+        "UT-PI-02",
+        "nominal_step_1500"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-04",
+      "title": "Second speed command",
+      "description": "A 1500 RPM to 3000 RPM command sequence is tracked.",
+      "acceptance": "Mean absolute error over the final 0.5 s of a 7 s simulation <= 3 % of the 3000 RPM target.",
+      "predicates": [
+        {
+          "metric": "final_mae_pct",
+          "op": "<=",
+          "value": 3.0
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (PI law)"
+        }
+      ],
+      "tests": [
+        "two_step_1500_3000"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-05",
+      "title": "Step response",
+      "description": "Each achievable speed step settles and does not overshoot excessively.",
+      "acceptance": "Settling time into +/-5 % band <= 2 s after each step and overshoot <= 15 % of step amplitude; actual values reported.",
+      "predicates": [
+        {
+          "metric": "max_settling_time_s",
+          "op": "<=",
+          "value": 2.0
+        },
+        {
+          "metric": "max_overshoot_pct",
+          "op": "<=",
+          "value": 15.0
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_default_config (kp, ki)"
+        },
+        {
+          "file": "simulator/metrics.py",
+          "symbol": "compute_metrics (settling, overshoot)"
+        }
+      ],
+      "tests": [
+        "nominal_step_1500",
+        "two_step_1500_3000"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-06",
+      "title": "PWM saturation and command bounds",
+      "description": "Duty is always finite and within [0, max_duty <= 1]. Negative commands are clamped to zero, excessive finite commands to max_rpm, and positive commands below min_rpm mean stop.",
+      "acceptance": "Every logged duty finite and in [0, 1]; effective target never exceeds 3000 RPM; duty == 0 while the conditioned target is zero.",
+      "predicates": [
+        {
+          "metric": "duty_bounds_ok",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "max_target_eff_rpm",
+          "op": "<=",
+          "value": 3000.0
+        },
+        {
+          "metric": "max_duty_while_target_zero",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_condition_command, mc_clampf"
+        }
+      ],
+      "tests": [
+        "UT-CMD-01",
+        "UT-CMD-02",
+        "UT-CMD-03",
+        "UT-CMD-04",
+        "UT-SAT-01",
+        "UT-SAT-02",
+        "UT-EN-04",
+        "command_bounds"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-07",
+      "title": "Anti-windup",
+      "description": "Conditional integration: the integrator stops where the output reaches a duty limit and is never pushed further into saturation; it is bounded to [0, max_duty] and unwinds when the target changes.",
+      "acceptance": "Integrator bounded and frozen during sustained saturation; output leaves saturation on the first sample after the target drops below the measurement; integrator then decreases.",
+      "predicates": [],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (section 6c, PI with conditional integration)"
+        }
+      ],
+      "tests": [
+        "UT-AW-01",
+        "UT-AW-02",
+        "UT-AW-03",
+        "UT-SAT-02"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-08",
+      "title": "Soft current limit",
+      "description": "Above current_limit_a (6 A) duty is limited to previous_duty * limit / measured_current and integration is inhibited (integrator back-calculated, never increased).",
+      "acceptance": "Under injected measured current between the soft limit and the trip threshold, the current-limit flag is set, duty does not exceed the foldback bound, the integrator does not increase and no fault is latched.",
+      "predicates": [
+        {
+          "metric": "fault_samples",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (section 6b, duty ceiling)"
+        }
+      ],
+      "tests": [
+        "UT-CL-01",
+        "UT-CL-02",
+        "UT-CL-03",
+        "UT-OC-02",
+        "soft_current_limit"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-09",
+      "title": "Hard overcurrent",
+      "description": "Measured current >= trip_current_a (10 A) latches an overcurrent fault and forces zero duty in the same controller invocation.",
+      "acceptance": "Fault latency 0 samples after the injected overcurrent; duty == 0 while faulted; current just below the threshold does not trip.",
+      "predicates": [
+        {
+          "metric": "fault_latency_samples",
+          "op": "==",
+          "value": 0
+        },
+        {
+          "metric": "max_duty_while_faulted",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_detect_faults"
+        }
+      ],
+      "tests": [
+        "UT-OC-01",
+        "UT-OC-02",
+        "hard_overcurrent"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-10",
+      "title": "Sensor validity",
+      "description": "An invalid sensor flag, NaN/Inf readings or physically implausible readings latch a sensor fault and force zero duty in the same call.",
+      "acceptance": "Fault latency 0 samples for sensor_invalid and non-finite injections; duty == 0 while faulted.",
+      "predicates": [
+        {
+          "metric": "fault_latency_samples",
+          "op": "==",
+          "value": 0
+        },
+        {
+          "metric": "max_duty_while_faulted",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_detect_faults"
+        }
+      ],
+      "tests": [
+        "UT-SNS-01",
+        "UT-SNS-02",
+        "UT-SNS-03",
+        "UT-SNS-04",
+        "UT-CMD-03",
+        "sensor_dropout",
+        "sensor_nan_speed"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-11",
+      "title": "Overspeed",
+      "description": "Measured speed > overspeed_rpm (3300 RPM) latches an overspeed fault with zero duty.",
+      "acceptance": "Fault latency 0 samples after the injected overspeed reading; fault remains latched after the reading returns to normal; exactly 3300 RPM does not trip.",
+      "predicates": [
+        {
+          "metric": "fault_latency_samples",
+          "op": "==",
+          "value": 0
+        },
+        {
+          "metric": "max_duty_while_faulted",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_detect_faults"
+        }
+      ],
+      "tests": [
+        "UT-OS-01",
+        "UT-OS-02",
+        "overspeed_override"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-12",
+      "title": "Fault latching and reset",
+      "description": "Faults are latched. Valid readings never clear a fault. A reset is accepted only when explicitly requested while disabled, with valid sensors, no active fault condition, |speed| <= 10 RPM and |current| <= 0.2 A. After reset the drive is IDLE and needs a separate enable.",
+      "acceptance": "No RUNNING sample between a fault and an accepted reset; ineligible resets are rejected; after an accepted reset RUNNING only follows a new enable rising edge.",
+      "predicates": [
+        {
+          "metric": "running_after_fault_before_reset",
+          "op": "==",
+          "value": false
+        },
+        {
+          "metric": "running_after_reset_before_enable",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (section 3), mc_reset_eligible"
+        }
+      ],
+      "tests": [
+        "UT-LAT-01",
+        "UT-LAT-02",
+        "UT-LAT-03",
+        "UT-LAT-04",
+        "UT-LAT-05",
+        "UT-LAT-06",
+        "fault_latch_reset"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-13",
+      "title": "Load disturbance and stall",
+      "description": "A load increase is rejected by the speed loop; a locked rotor or stalled speed feedback is detected by stall supervision (commanded >= min_rpm, measured < 50 RPM for 0.5 s) and latched with bounded duty and current.",
+      "acceptance": "Moderate load step: no fault, recovery into 5 % band <= 2 s, dip <= 300 RPM. Locked rotor and stalled feedback: stall fault latched, duty within bounds, plant current < 10 A.",
+      "predicates": [
+        {
+          "metric": "disturbance_recovery_s",
+          "op": "<=",
+          "value": 2.0
+        },
+        {
+          "metric": "disturbance_dip_rpm",
+          "op": "<=",
+          "value": 300.0
+        },
+        {
+          "metric": "peak_current_a",
+          "op": "<",
+          "value": 10.0
+        },
+        {
+          "metric": "duty_bounds_ok",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (section 6a)"
+        }
+      ],
+      "tests": [
+        "UT-STALL-01",
+        "UT-STALL-02",
+        "load_disturbance",
+        "locked_rotor_stall",
+        "stalled_feedback"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-14",
+      "title": "Numerical reproducibility",
+      "description": "The same configuration and scenario produce identical results; valid runs contain no NaN/Inf.",
+      "acceptance": "Repeated runs bit-identical (log digest equal); all logged values finite on valid runs; plant RK4 converged (10 vs 100 substeps within tolerance).",
+      "predicates": [
+        {
+          "metric": "repeat_identical",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "all_finite",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "implementation": [
+        {
+          "file": "firmware/src/motor_controller.c",
+          "symbol": "mc_step (no globals)"
+        },
+        {
+          "file": "simulator/plant.py",
+          "symbol": "MotorPlant.step"
+        }
+      ],
+      "tests": [
+        "UT-DET-01",
+        "repeat_determinism",
+        "nominal_step_1500"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-15",
+      "title": "Traceability and reporting",
+      "description": "Every mandatory requirement maps to concrete tests with measured status; verdicts are computed from executed evidence only, and the verifier rejects incorrect expectations.",
+      "acceptance": "Traceability matrix has at least one executed test per requirement or reports the gap; negative-control scenarios with intentionally wrong expectations are reported as failing.",
+      "predicates": [],
+      "implementation": [
+        {
+          "file": "verification/report.py",
+          "symbol": "build_traceability"
+        },
+        {
+          "file": "verification/runner.py",
+          "symbol": "run_negative_controls"
+        }
+      ],
+      "tests": [
+        "CHK-NEG-CONTROL",
+        "CHK-TRACE"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-16",
+      "title": "MCP integration",
+      "description": "A real MCP client lists the server's tools over stdio and calls build, unit-test, results and simulation tools, receiving typed results and typed errors.",
+      "acceptance": "Protocol-level smoke test passes: tools/list includes all required tools; build_firmware, run_unit_tests, run_scenario, get_verification_results and validate_proposed_scenario return structured content; invalid arguments return errors.",
+      "predicates": [],
+      "implementation": [
+        {
+          "file": "agent/mcp_server.py",
+          "symbol": "MCPServer tools"
+        },
+        {
+          "file": "agent/mcp_smoke.py",
+          "symbol": "run_smoke"
+        }
+      ],
+      "tests": [
+        "CHK-MCP-SMOKE"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "R-17",
+      "title": "AI verification contract",
+      "description": "Model or fixture proposals are schema-validated, held for explicit human approval, and only approved scenarios execute against the compiled firmware. The offline path works without a model. Live model execution is recorded only if it actually ran.",
+      "acceptance": "Offline workflow: invalid proposals rejected with diagnostics; unapproved proposal execution refused by the MCP tool; approved scenarios executed with evidence; failures diagnosed with cited evidence.",
+      "predicates": [],
+      "implementation": [
+        {
+          "file": "agent/workflow.py",
+          "symbol": "propose, approve, run_approved, diagnose"
+        },
+        {
+          "file": "simulator/scenarios.py",
+          "symbol": "validate_scenario"
+        }
+      ],
+      "tests": [
+        "CHK-AI-OFFLINE"
+      ],
+      "status": "active"
+    }
+  ]
+}

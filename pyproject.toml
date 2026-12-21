@@ -1,0 +1,13 @@
+[project]
+name = "motorpilot-ai"
+version = "0.1.0"
+description = "PI motor speed controller in C11 with Python software-in-the-loop verification, an MCP tool server and an AI-assisted, human-gated test workflow (simulation only)."
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = ["req(*ids): requirement ids verified by this test"]
+junit_family = "xunit1"

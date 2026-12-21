@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "exit_code": 0,
+  "build_type": "Release",
+  "coverage_instrumented": false,
+  "commands": [
+    [
+      "/usr/local/bin/cmake",
+      "-S",
+      ".",
+      "-B",
+      "build",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DMP_COVERAGE=OFF",
+      "-DMP_WERROR=ON"
+    ],
+    [
+      "/usr/local/bin/cmake",
+      "--build",
+      "build",
+      "--clean-first"
+    ]
+  ],
+  "duration_s": 2.528,
+  "compiler_warnings": 0,
+  "compiler_errors": 0,
+  "warning_flags": "-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wdouble-promotion -Wfloat-conversion -Wstrict-prototypes -Wmissing-prototypes -Wcast-qual -Wundef -Wformat=2 -Werror",
+  "compiler": "AppleClang 15.0.0.15000309",
+  "artifact_id": "a7303cb912ff",
+  "artifacts": {
+    "shared_library": "build/lib/libmotor_controller.dylib",
+    "shared_library_sha256": "a7303cb912ff876f45e4cd327cd3887fe44e9d810f3780985b56517abb03a03e",
+    "unit_test_binary": "build/bin/test_controller",
+    "unit_test_binary_exists": true
+  },
+  "log": "-- The C compiler identification is AppleClang 15.0.0.15000309\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /Library/Developer/CommandLineTools/usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Configuring done (0.8s)\n-- Generating done (0.0s)\n-- Build files have been written to: <repo>/build\n\n[ 20%] Building C object CMakeFiles/motor_controller.dir/firmware/src/motor_controller.c.o\n[ 40%] Linking C shared library lib/libmotor_controller.dylib\n[ 40%] Built target motor_controller\n[ 60%] Building C object CMakeFiles/test_controller.dir/tests/c/test_controller.c.o\n[ 80%] Building C object CMakeFiles/test_controller.dir/firmware/src/motor_controller.c.o\n[100%] Linking C executable bin/test_controller\n[100%] Built target test_controller\n"
+}

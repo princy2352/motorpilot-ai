@@ -1,0 +1,57 @@
+{
+  "checked_utc": "2026-12-21T23:06:54+00:00",
+  "controls": [
+    {
+      "id": "neg_impossible_accuracy",
+      "description": "Expects final MAE <= 0.00001 %, which the simulation cannot meet.",
+      "verdict": "FAIL",
+      "failed_assertions": [
+        {
+          "metric": "final_mae_pct",
+          "op": "<=",
+          "expected": 1e-05,
+          "observed": 0.000662781229938931,
+          "unit": "% of target",
+          "passed": false,
+          "reason": "observed 0.000662781229938931 does not satisfy <= 1e-05"
+        }
+      ],
+      "correctly_rejected": true
+    },
+    {
+      "id": "neg_nominal_expects_fault",
+      "description": "",
+      "verdict": "FAIL",
+      "failed_assertions": [
+        {
+          "metric": "fault_seen_overcurrent",
+          "op": "==",
+          "expected": true,
+          "observed": false,
+          "unit": "",
+          "passed": false,
+          "reason": "observed False does not satisfy == True"
+        }
+      ],
+      "correctly_rejected": true
+    },
+    {
+      "id": "neg_overcurrent_expects_running",
+      "description": "",
+      "verdict": "FAIL",
+      "failed_assertions": [
+        {
+          "metric": "final_state",
+          "op": "==",
+          "expected": "RUNNING",
+          "observed": "FAULT",
+          "unit": "",
+          "passed": false,
+          "reason": "observed 'FAULT' does not satisfy == 'RUNNING'"
+        }
+      ],
+      "correctly_rejected": true
+    }
+  ],
+  "all_rejected": true
+}

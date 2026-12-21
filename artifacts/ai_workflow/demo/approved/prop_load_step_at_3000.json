@@ -1,0 +1,60 @@
+{
+  "approval": {
+    "reviewer": "offline-demo-script",
+    "kind": "scripted_demo",
+    "statement": "Scripted approval for the offline demonstration only; no human reviewed these expectations. Valid only in the isolated demo registry.",
+    "approved_utc": "2026-12-21T23:07:05+00:00",
+    "scenario_sha256": "6237a6a2ba74648c5f201ec93b38632a77e3fde9a200df590e9062d0912c9a1c",
+    "proposal_source": "offline",
+    "batch_id": "batch-20261221T230704Z-f268"
+  },
+  "scenario": {
+    "schema_version": 1,
+    "id": "prop_load_step_at_3000",
+    "title": "Load step 0.02 to 0.05 N m at 3000 RPM",
+    "description": "Fixture: disturbance rejection near maximum speed, where duty headroom is smallest.",
+    "duration_s": 7.0,
+    "commands": [
+      {
+        "time_s": 0.0,
+        "rpm": 3000
+      }
+    ],
+    "events": [
+      {
+        "time_s": 0.0,
+        "type": "enable"
+      },
+      {
+        "time_s": 3.0,
+        "type": "load_torque",
+        "value_nm": 0.05
+      }
+    ],
+    "assertions": [
+      {
+        "metric": "fault_samples",
+        "op": "==",
+        "value": 0
+      },
+      {
+        "metric": "disturbance_recovery_s",
+        "op": "<=",
+        "value": 2.0
+      },
+      {
+        "metric": "peak_rpm",
+        "op": "<",
+        "value": 3300.0
+      },
+      {
+        "metric": "peak_current_a",
+        "op": "<",
+        "value": 10.0
+      }
+    ],
+    "requirement_ids": [
+      "R-13"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "run_id": "run-20261221T230653Z-61a196",
+  "summary": {
+    "scenarios": 14,
+    "passed": 14,
+    "failed": 0,
+    "errors": 0,
+    "assertions": 74,
+    "assertions_failed": 0
+  },
+  "results": "artifacts/runs/run-20261221T230653Z-61a196/results.json"
+}

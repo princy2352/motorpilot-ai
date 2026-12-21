@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "suite_id": "negative_controls",
+  "description": "Verifier self-test. Every scenario below carries an intentionally INCORRECT expectation. A correct verifier must report each one as FAIL; if any passes, the verifier (not the firmware) is broken. These cases never count toward requirement verdicts.",
+  "scenarios": [
+    {
+      "schema_version": 1,
+      "id": "neg_impossible_accuracy",
+      "title": "Nominal step with impossibly tight tracking expectation",
+      "description": "Expects final MAE <= 0.00001 %, which the simulation cannot meet.",
+      "duration_s": 4.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [{"time_s": 0.0, "type": "enable"}],
+      "assertions": [{"metric": "final_mae_pct", "op": "<=", "value": 0.00001}],
+      "requirement_ids": ["R-15"]
+    },
+    {
+      "schema_version": 1,
+      "id": "neg_nominal_expects_fault",
+      "title": "Nominal step wrongly expecting an overcurrent fault",
+      "duration_s": 2.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [{"time_s": 0.0, "type": "enable"}],
+      "assertions": [{"metric": "fault_seen_overcurrent", "op": "==", "value": true}],
+      "requirement_ids": ["R-15"]
+    },
+    {
+      "schema_version": 1,
+      "id": "neg_overcurrent_expects_running",
+      "title": "Hard overcurrent wrongly expecting the drive to keep running",
+      "duration_s": 3.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [
+        {"time_s": 0.0, "type": "enable"},
+        {"time_s": 2.0, "type": "measured_current_override", "value_a": 10.5}
+      ],
+      "assertions": [{"metric": "final_state", "op": "==", "value": "RUNNING"}],
+      "requirement_ids": ["R-15"]
+    }
+  ]
+}

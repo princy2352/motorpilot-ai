@@ -1,0 +1,115 @@
+{
+  "created_utc": "2026-12-21T22:43:39+00:00",
+  "model": "qwen3:8b",
+  "latency_s": 48.17,
+  "llm_error": null,
+  "format_error": null,
+  "proposals_returned": 4,
+  "valid": 2,
+  "rejected": 2,
+  "rejection_codes": {
+    "schema": 2
+  },
+  "valid_ids": [
+    "prop_002",
+    "prop_003"
+  ],
+  "coverage": {
+    "curated": {
+      "requirements": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14"
+      ],
+      "event_types": [
+        "disable",
+        "enable",
+        "load_torque",
+        "measured_current_override",
+        "measured_speed_override",
+        "reset",
+        "sensor_invalid",
+        "sensor_nonfinite"
+      ],
+      "metrics": [
+        "all_finite",
+        "cmd_clamped_samples",
+        "current_limit_samples",
+        "disturbance_dip_rpm",
+        "disturbance_recovery_s",
+        "duty_bounds_ok",
+        "fault_latency_samples",
+        "fault_samples",
+        "fault_seen_overcurrent",
+        "fault_seen_overspeed",
+        "fault_seen_sensor_invalid",
+        "fault_seen_sensor_range",
+        "fault_seen_stall",
+        "final_mae_pct",
+        "final_state",
+        "first_fault_time_s",
+        "max_duty_while_disabled",
+        "max_duty_while_faulted",
+        "max_duty_while_target_zero",
+        "max_integrator_while_disabled",
+        "max_overshoot_pct",
+        "max_settling_time_s",
+        "max_target_eff_rpm",
+        "peak_current_a",
+        "peak_rpm",
+        "repeat_identical",
+        "reset_accepted_count",
+        "reset_rejected_count",
+        "running_after_fault_before_reset",
+        "running_after_reset_before_enable"
+      ]
+    },
+    "live_valid": {
+      "requirements": [
+        "R-11",
+        "R-12",
+        "R-13"
+      ],
+      "event_types": [
+        "enable",
+        "load_torque",
+        "measured_current_override",
+        "measured_speed_override",
+        "reset",
+        "sensor_invalid"
+      ],
+      "metrics": [
+        "duty_bounds_ok",
+        "fault_seen_overcurrent",
+        "fault_seen_overspeed",
+        "fault_seen_sensor_invalid",
+        "fault_seen_stall",
+        "final_state",
+        "reset_accepted_count",
+        "reset_rejected_count"
+      ]
+    },
+    "new_requirements_vs_curated": [],
+    "new_event_types_vs_curated": [],
+    "new_metrics_vs_curated": []
+  },
+  "threshold_review_vs_requirements": [],
+  "review_notes": {
+    "prop_002": [],
+    "prop_003": [
+      "no 'enable' event: the controller stays IDLE for the whole run; expectations on fault_seen_stall need RUNNING operation"
+    ]
+  },
+  "executed": false,
+  "note": "Live proposals were validated only. None were approved or executed; approval requires a human.",
+  "batch": "batch-20261221T224250Z-60bf"
+}

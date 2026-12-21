@@ -1,0 +1,14 @@
+{
+  "cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=<repo>/artifacts/evidence/pytest.xml"
+  ],
+  "exit_code": 0,
+  "duration_s": 6.93,
+  "output_tail": "........................................................................ [ 83%]\n..............                                                           [100%]\n86 passed in 6.61s\n"
+}

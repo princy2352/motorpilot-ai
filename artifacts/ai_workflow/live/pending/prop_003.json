@@ -1,0 +1,67 @@
+{
+  "proposal": {
+    "batch_id": "batch-20261221T224250Z-60bf",
+    "source": "ollama",
+    "model": "qwen3:8b",
+    "created_utc": "2026-12-21T22:43:39+00:00",
+    "validated_by": "mcp:validate_proposed_scenario",
+    "validation_audit_event": "evt-d6d0a8b1",
+    "status": "pending_review"
+  },
+  "scenario": {
+    "schema_version": 1,
+    "id": "prop_003",
+    "title": "Overspeed and Stall Fault with Load Disturbance",
+    "description": "Test the overspeed and stall fault behavior when a load disturbance causes the speed to drop below the stall threshold, ensuring the fault is latched and the drive enters a fault state.",
+    "duration_s": 10,
+    "commands": [
+      {
+        "time_s": 0,
+        "rpm": 3000
+      },
+      {
+        "time_s": 5,
+        "rpm": 2000
+      }
+    ],
+    "events": [
+      {
+        "time_s": 3,
+        "type": "load_torque",
+        "value_nm": 0.5
+      },
+      {
+        "time_s": 7,
+        "type": "measured_speed_override",
+        "value_rpm": 3400,
+        "duration_s": 1
+      }
+    ],
+    "assertions": [
+      {
+        "metric": "fault_seen_overspeed",
+        "op": "==",
+        "value": true
+      },
+      {
+        "metric": "fault_seen_stall",
+        "op": "==",
+        "value": true
+      },
+      {
+        "metric": "final_state",
+        "op": "==",
+        "value": "FAULT"
+      },
+      {
+        "metric": "duty_bounds_ok",
+        "op": "==",
+        "value": true
+      }
+    ],
+    "requirement_ids": [
+      "R-11",
+      "R-13"
+    ]
+  }
+}

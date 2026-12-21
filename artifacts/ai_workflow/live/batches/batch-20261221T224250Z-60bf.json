@@ -1,0 +1,53 @@
+{
+  "batch_id": "batch-20261221T224250Z-60bf",
+  "workspace": "live",
+  "created_utc": "2026-12-21T22:42:50+00:00",
+  "source": "ollama",
+  "model": "qwen3:8b",
+  "latency_s": 48.17,
+  "llm_error": null,
+  "accepted_as_valid": [
+    {
+      "id": "prop_002",
+      "pending_file": "artifacts/ai_workflow/live/pending/prop_002.json"
+    },
+    {
+      "id": "prop_003",
+      "pending_file": "artifacts/ai_workflow/live/pending/prop_003.json"
+    }
+  ],
+  "rejected": [
+    {
+      "index": 0,
+      "id": "prop_001",
+      "diagnostics": [
+        {
+          "path": "$.assertions[3].metric",
+          "message": "'fault_seen_current_limit' is not one of ['mae_rpm', 'rmse_rpm', 'final_mae_rpm', 'final_mae_pct', 'max_overshoot_pct', 'max_settling_time_s', 'unsettled_steps', 'peak_current_a', 'peak_rpm', 'final_rpm', 'final_duty', 'max_duty', 'fault_samples', 'first_fault_time_s', 'fault_latency_samples', 'curr",
+          "code": "schema"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "prop_004",
+      "diagnostics": [
+        {
+          "path": "$.assertions[0].metric",
+          "message": "'fault_seen_sensor_nonfinite' is not one of ['mae_rpm', 'rmse_rpm', 'final_mae_rpm', 'final_mae_pct', 'max_overshoot_pct', 'max_settling_time_s', 'unsettled_steps', 'peak_current_a', 'peak_rpm', 'final_rpm', 'final_duty', 'max_duty', 'fault_samples', 'first_fault_time_s', 'fault_latency_samples', 'c",
+          "code": "schema"
+        }
+      ]
+    }
+  ],
+  "format_error": null,
+  "prompt_file": "artifacts/ai_workflow/live/prompts/generate_tests_batch-20261221T224250Z-60bf.txt",
+  "prompt_tokens": 2150,
+  "completion_tokens": 1166,
+  "llm_options": {
+    "temperature": 0,
+    "seed": 7,
+    "num_ctx": 16384
+  },
+  "status": "validated"
+}

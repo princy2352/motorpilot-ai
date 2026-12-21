@@ -1,0 +1,158 @@
+{
+  "checked_utc": "2026-12-21T23:07:04+00:00",
+  "transport": "stdio (server launched as subprocess: python -m agent.mcp_server)",
+  "client": "mcp SDK ClientSession + stdio_client",
+  "mcp_sdk_version": "2.4.0",
+  "duration_s": 2.54,
+  "passed": true,
+  "checks": [
+    {
+      "check": "initialize",
+      "passed": true,
+      "detail": {
+        "protocol_version": "2025-11-25",
+        "server": "motorpilot-ai",
+        "server_version": "0.1.0"
+      }
+    },
+    {
+      "check": "tools_list_contains_required",
+      "passed": true,
+      "detail": [
+        "build_firmware",
+        "get_requirements",
+        "get_verification_results",
+        "list_scenarios",
+        "run_curated_suite",
+        "run_scenario",
+        "run_unit_tests",
+        "validate_proposed_scenario"
+      ]
+    },
+    {
+      "check": "no_generic_shell_or_file_tools",
+      "passed": true,
+      "detail": [
+        "build_firmware",
+        "get_requirements",
+        "get_verification_results",
+        "list_scenarios",
+        "run_curated_suite",
+        "run_scenario",
+        "run_unit_tests",
+        "validate_proposed_scenario"
+      ]
+    },
+    {
+      "check": "all_tools_have_input_and_output_schemas",
+      "passed": true,
+      "detail": {
+        "get_requirements": true,
+        "build_firmware": true,
+        "run_unit_tests": true,
+        "list_scenarios": true,
+        "run_scenario": true,
+        "run_curated_suite": true,
+        "get_verification_results": true,
+        "validate_proposed_scenario": true
+      }
+    },
+    {
+      "check": "get_requirements",
+      "passed": true,
+      "detail": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14",
+        "R-15",
+        "R-16",
+        "R-17"
+      ]
+    },
+    {
+      "check": "build_firmware",
+      "passed": true,
+      "detail": {
+        "success": true,
+        "exit_code": 0,
+        "compiler_warnings": 0,
+        "artifact_id": "a7303cb912ff",
+        "duration_s": 1.736
+      }
+    },
+    {
+      "check": "run_unit_tests",
+      "passed": true,
+      "detail": {
+        "exit_code": 0,
+        "total": 39,
+        "passed": 39,
+        "failed": 0
+      }
+    },
+    {
+      "check": "list_scenarios",
+      "passed": true,
+      "detail": 14
+    },
+    {
+      "check": "run_scenario_nominal",
+      "passed": true,
+      "detail": {
+        "run_id": "run-20261221T230703Z-1fceb7",
+        "status": "PASS",
+        "final_mae_pct": 0.000662781229938931
+      }
+    },
+    {
+      "check": "get_verification_results",
+      "passed": true,
+      "detail": {
+        "run_id": "run-20261221T230703Z-1fceb7",
+        "summary": {
+          "scenarios": 1,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "assertions": 7,
+          "assertions_failed": 0
+        }
+      }
+    },
+    {
+      "check": "validate_rejects_malformed_proposal",
+      "passed": true,
+      "detail": [
+        "'made_up_metric' is not one of ['mae_rpm', 'rmse_rpm', 'final_mae_rpm', 'final_mae_pct', 'max_overshoot_pct', 'max_settl",
+        "99 is greater than the maximum of 20.0",
+        "'shell_exec' is not one of ['enable', 'disable', 'reset', 'sensor_invalid', 'sensor_nonfinite', 'measured_current_overri"
+      ]
+    },
+    {
+      "check": "run_scenario_rejects_unsafe_id",
+      "passed": true,
+      "detail": "Error executing tool run_scenario: 1 validation error for run_scenarioArguments\nscenario_id\n  String should match pattern '^[a-z][a-z0-9_]{2,63}$' [type=string_pattern_mismatch]\n    For further inform"
+    },
+    {
+      "check": "run_scenario_rejects_unregistered",
+      "passed": true,
+      "detail": "Error executing tool run_scenario: scenario 'prop_not_approved' is not a registered curated or approved scenario (unapproved proposals cannot be executed)"
+    },
+    {
+      "check": "get_results_unknown_run_is_error",
+      "passed": true,
+      "detail": "Error executing tool get_verification_results: no verification results for run_id 'run-20000101T000000Z-abcdef'"
+    }
+  ]
+}

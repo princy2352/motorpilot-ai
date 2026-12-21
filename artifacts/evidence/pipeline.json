@@ -1,0 +1,101 @@
+{
+  "started_utc": "2026-12-21T23:06:48+00:00",
+  "platform": {
+    "os": "macOS-27.0-x86_64-i386-64bit-Mach-O",
+    "machine": "x86_64",
+    "rosetta_translated": true,
+    "python": "3.13.2",
+    "cmake": "cmake version 3.29.3",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "mcp": "2.4.0",
+    "jsonschema": "4.26.0",
+    "pytest": "9.2.0",
+    "pydantic": "2.14.4"
+  },
+  "steps": [
+    {
+      "step": "build",
+      "passed": true,
+      "duration_s": 2.55,
+      "detail": "AppleClang 15.0.0.15000309, exit 0, 0 warnings, library a7303cb912ff"
+    },
+    {
+      "step": "unit_tests",
+      "passed": true,
+      "duration_s": 0.17,
+      "detail": "39/39 tests, 105362 checks, exit 0"
+    },
+    {
+      "step": "coverage",
+      "passed": true,
+      "duration_s": 1.98,
+      "detail": "line 100%, branch 99.38% (llvm source-based coverage (Apple LLVM version 15.0.0))"
+    },
+    {
+      "step": "sil_suite",
+      "passed": true,
+      "duration_s": 1.25,
+      "detail": "14/14 scenarios, 74/74 assertions, run run-20261221T230653Z-61a196"
+    },
+    {
+      "step": "negative_controls",
+      "passed": true,
+      "duration_s": 0.09,
+      "detail": "3/3 intentionally wrong expectations rejected"
+    },
+    {
+      "step": "pytest",
+      "passed": true,
+      "duration_s": 6.93,
+      "detail": "86 passed in 6.61s"
+    },
+    {
+      "step": "mcp_smoke",
+      "passed": true,
+      "duration_s": 2.95,
+      "detail": "14/14 protocol checks"
+    },
+    {
+      "step": "ai_workflow_demo",
+      "passed": true,
+      "duration_s": 3.08,
+      "detail": "6/6 workflow checks (offline fixture, demo registry)"
+    },
+    {
+      "step": "plots",
+      "passed": true,
+      "duration_s": 1.38,
+      "detail": "8 PNG files in artifacts/plots"
+    },
+    {
+      "step": "mutation",
+      "passed": true,
+      "duration_s": 31.33,
+      "detail": "10/10 seeded defects detected"
+    }
+  ],
+  "report": {
+    "overall": "PASS",
+    "requirements": {
+      "total": 17,
+      "PASS": 17,
+      "FAIL": 0,
+      "GAP": 0,
+      "NOT VERIFIED": 0
+    },
+    "gates": {
+      "build_strict_warnings": true,
+      "c_unit_tests": true,
+      "sil_curated_suite": true,
+      "negative_controls_rejected": true,
+      "python_tests": true,
+      "mcp_protocol_smoke": true,
+      "ai_workflow_offline": true,
+      "requirements_all_pass": true
+    }
+  },
+  "finished_utc": "2026-12-21T23:07:40+00:00",
+  "duration_s": 51.72,
+  "passed": true
+}

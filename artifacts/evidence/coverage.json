@@ -1,0 +1,27 @@
+{
+  "available": true,
+  "tool": "llvm source-based coverage (Apple LLVM version 15.0.0)",
+  "scope": "firmware/src/motor_controller.c exercised by the native unit-test binary only",
+  "unit_tests_exit_code": 0,
+  "line": {
+    "covered": 296,
+    "total": 296,
+    "percent": 100
+  },
+  "branch": {
+    "covered": 159,
+    "total": 160,
+    "percent": 99.38
+  },
+  "function": {
+    "covered": 12,
+    "total": 12,
+    "percent": 100
+  },
+  "region": {
+    "covered": 268,
+    "total": 268,
+    "percent": 100
+  },
+  "annotated_source_file": "artifacts/evidence/coverage_annotated.txt"
+}

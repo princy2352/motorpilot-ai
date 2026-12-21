@@ -1,0 +1,32 @@
+# P1 convenience: NOT executed for the recorded results (no remote was used).
+# Mirrors `make verify-baseline` on a Linux runner; coverage there would use the
+# gcov path, which has not been exercised on this project yet.
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Python dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+      - name: Baseline verification (simulation only)
+        run: .venv/bin/python -m verification.pipeline --skip-mutation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-artifacts
+          path: |
+            artifacts/verification_report.md
+            artifacts/verification_summary.json
+            artifacts/traceability.md
+            artifacts/evidence/
+            artifacts/plots/

@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "suite_id": "curated",
+  "description": "Human-curated SIL scenarios. Acceptance predicates were fixed before the first simulation run and must not be loosened to make a run pass. Simulation only.",
+  "scenarios": [
+    {
+      "schema_version": 1,
+      "id": "nominal_step_1500",
+      "title": "Nominal 1500 RPM step from standstill",
+      "description": "Explicit enable at t=0, 1500 RPM command, nominal 0.02 N m load.",
+      "duration_s": 4.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [{"time_s": 0.0, "type": "enable"}],
+      "assertions": [
+        {"metric": "final_mae_pct", "op": "<=", "value": 3.0},
+        {"metric": "max_overshoot_pct", "op": "<=", "value": 15.0},
+        {"metric": "max_settling_time_s", "op": "<=", "value": 2.0},
+        {"metric": "fault_samples", "op": "==", "value": 0},
+        {"metric": "duty_bounds_ok", "op": "==", "value": true},
+        {"metric": "all_finite", "op": "==", "value": true},
+        {"metric": "peak_current_a", "op": "<", "value": 10.0, "note": "plant current stays below the trip threshold"}
+      ],
+      "requirement_ids": ["R-03", "R-05", "R-06", "R-14"],
+      "tags": ["nominal", "tracking"]
+    },
+    {
+      "schema_version": 1,
+      "id": "two_step_1500_3000",
+      "title": "Two-step command 1500 then 3000 RPM",
+      "duration_s": 7.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}, {"time_s": 3.5, "rpm": 3000}],
+      "events": [{"time_s": 0.0, "type": "enable"}],
+      "assertions": [
+        {"metric": "final_mae_pct", "op": "<=", "value": 3.0},
+        {"metric": "max_overshoot_pct", "op": "<=", "value": 15.0},
+        {"metric": "max_settling_time_s", "op": "<=", "value": 2.0},
+        {"metric": "fault_samples", "op": "==", "value": 0},
+        {"metric": "duty_bounds_ok", "op": "==", "value": true},
+        {"metric": "peak_rpm", "op": "<", "value": 3300.0, "note": "no overspeed during the second step"}
+      ],
+      "requirement_ids": ["R-04", "R-05"],
+      "tags": ["nominal", "tracking"]
+    },
+    {
+      "schema_version": 1,
+      "id": "disable_during_operation",
+      "title": "Explicit enable, disable while running, re-enable",
+      "description": "Command present from t=0 but drive disabled until 0.5 s; disabled 2.5-3.5 s.",
+      "duration_s": 5.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [
+        {"time_s": 0.5, "type": "enable"},
+        {"time_s": 2.5, "type": "disable"},
+        {"time_s": 3.5, "type": "enable"}
+      ],
+      "assertions": [
+        {"metric": "max_duty_while_disabled", "op": "==", "value": 0},
+        {"metric": "max_integrator_while_disabled", "op": "==", "value": 0},
+        {"metric": "fault_samples", "op": "==", "value": 0},
+        {"metric": "final_state", "op": "==", "value": "RUNNING"},
+        {"metric": "max_settling_time_s", "op": "<=", "value": 2.0}
+      ],
+      "requirement_ids": ["R-02"],
+      "tags": ["state-machine"]
+    },
+    {
+      "schema_version": 1,
+      "id": "command_bounds",
+      "title": "Negative, excessive, zero and below-minimum commands",
+      "duration_s": 6.0,
+      "commands": [
+        {"time_s": 0.0, "rpm": -1000},
+        {"time_s": 0.5, "rpm": 5000},
+        {"time_s": 3.0, "rpm": 0},
+        {"time_s": 3.5, "rpm": 150},
+        {"time_s": 4.0, "rpm": 1500}
+      ],
+      "events": [{"time_s": 0.0, "type": "enable"}],
+      "assertions": [
+        {"metric": "max_target_eff_rpm", "op": "<=", "value": 3000.0},
+        {"metric": "cmd_clamped_samples", "op": ">=", "value": 3000},
+        {"metric": "max_duty_while_target_zero", "op": "==", "value": 0},
+        {"metric": "duty_bounds_ok", "op": "==", "value": true},
+        {"metric": "fault_samples", "op": "==", "value": 0},
+        {"metric": "peak_rpm", "op": "<", "value": 3300.0},
+        {"metric": "final_mae_pct", "op": "<=", "value": 3.0}
+      ],
+      "requirement_ids": ["R-06"],
+      "tags": ["boundary"]
+    },
+    {
+      "schema_version": 1,
+      "id": "soft_current_limit",
+      "title": "Injected 7.5 A measured current (soft limit) for 50 ms",
+      "description": "Measured-current override between the 6 A soft limit and the 10 A trip. Plant current is not modified.",
+      "duration_s": 3.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [
+        {"time_s": 0.0, "type": "enable"},
+        {"time_s": 1.5, "type": "measured_current_override", "value_a": 7.5, "duration_s": 0.05}
+      ],
+      "assertions": [
+        {"metric": "current_limit_samples", "op": ">=", "value": 50},
+        {"metric": "fault_samples", "op": "==", "value": 0},
+        {"metric": "duty_bounds_ok", "op": "==", "value": true},
+        {"metric": "peak_current_a", "op": "<", "value": 10.0},
+        {"metric": "final_mae_pct", "op": "<=", "value": 3.0}
+      ],
+      "requirement_ids": ["R-08"],
+      "tags": ["fault-injection", "current"]
+    },
+    {
+      "schema_version": 1,
+      "id": "hard_overcurrent",
+      "title": "Injected 10.5 A measured current for one sample",
+      "duration_s": 3.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [
+        {"time_s": 0.0, "type": "enable"},
+        {"time_s": 2.0, "type": "measured_current_override", "value_a": 10.5}
+      ],
+      "assertions": [
+        {"metric": "fault_seen_overcurrent", "op": "==", "value": true},
+        {"metric": "fault_latency_samples", "op": "==", "value": 0},
+        {"metric": "first_fault_time_s", "op": "==", "value": 2.0},
+        {"metric": "max_duty_while_faulted", "op": "==", "value": 0},
+        {"metric": "final_state", "op": "==", "value": "FAULT"},
+        {"metric": "running_after_fault_before_reset", "op": "==", "value": false}
+      ],
+      "requirement_ids": ["R-09"],
+      "tags": ["fault-injection", "current"]
+    },
+    {
+      "schema_version": 1,
+      "id": "sensor_dropout",
+      "title": "Sensor-valid flag drops for 100 ms while running",
+      "duration_s": 3.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [
+        {"time_s": 0.0, "type": "enable"},
+        {"time_s": 2.0, "type": "sensor_invalid", "duration_s": 0.1}
+      ],
+      "assertions": [
+        {"metric": "fault_seen_sensor_invalid", "op": "==", "value": true},
+        {"metric": "fault_latency_samples", "op": "==", "value": 0},
+        {"metric": "max_duty_while_faulted", "op": "==", "value": 0},
+        {"metric": "final_state", "op": "==", "value": "FAULT"}
+      ],
+      "requirement_ids": ["R-10"],
+      "tags": ["fault-injection", "sensor"]
+    },
+    {
+      "schema_version": 1,
+      "id": "sensor_nan_speed",
+      "title": "NaN speed reading for one sample",
+      "duration_s": 3.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [
+        {"time_s": 0.0, "type": "enable"},
+        {"time_s": 2.0, "type": "sensor_nonfinite", "channel": "speed", "kind": "nan"}
+      ],
+      "assertions": [
+        {"metric": "fault_seen_sensor_range", "op": "==", "value": true},
+        {"metric": "fault_latency_samples", "op": "==", "value": 0},
+        {"metric": "max_duty_while_faulted", "op": "==", "value": 0},
+        {"metric": "final_state", "op": "==", "value": "FAULT"}
+      ],
+      "requirement_ids": ["R-10"],
+      "tags": ["fault-injection", "sensor"]
+    },
+    {
+      "schema_version": 1,
+      "id": "overspeed_override",
+      "title": "Injected 3400 RPM speed reading for one sample",
+      "duration_s": 3.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [
+        {"time_s": 0.0, "type": "enable"},
+        {"time_s": 2.0, "type": "measured_speed_override", "value_rpm": 3400}
+      ],
+      "assertions": [
+        {"metric": "fault_seen_overspeed", "op": "==", "value": true},
+        {"metric": "fault_latency_samples", "op": "==", "value": 0},
+        {"metric": "max_duty_while_faulted", "op": "==", "value": 0},
+        {"metric": "final_state", "op": "==", "value": "FAULT", "note": "still latched after the reading returns to normal"}
+      ],
+      "requirement_ids": ["R-11"],
+      "tags": ["fault-injection", "speed"]
+    },
+    {
+      "schema_version": 1,
+      "id": "load_disturbance",
+      "title": "Load torque step 0.02 to 0.06 N m at 1500 RPM",
+      "duration_s": 5.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [
+        {"time_s": 0.0, "type": "enable"},
+        {"time_s": 2.0, "type": "load_torque", "value_nm": 0.06}
+      ],
+      "assertions": [
+        {"metric": "fault_samples", "op": "==", "value": 0},
+        {"metric": "disturbance_dip_rpm", "op": "<=", "value": 300.0},
+        {"metric": "disturbance_recovery_s", "op": "<=", "value": 2.0},
+        {"metric": "final_mae_pct", "op": "<=", "value": 3.0},
+        {"metric": "peak_current_a", "op": "<", "value": 10.0}
+      ],
+      "requirement_ids": ["R-13"],
+      "tags": ["disturbance"]
+    },
+    {
+      "schema_version": 1,
+      "id": "locked_rotor_stall",
+      "title": "Locked rotor: load torque step to 0.5 N m",
+      "description": "0.5 N m exceeds the torque available at the 6 A soft limit (0.15 N m), so the rotor stops.",
+      "duration_s": 4.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [
+        {"time_s": 0.0, "type": "enable"},
+        {"time_s": 2.0, "type": "load_torque", "value_nm": 0.5}
+      ],
+      "assertions": [
+        {"metric": "fault_seen_stall", "op": "==", "value": true},
+        {"metric": "fault_seen_overcurrent", "op": "==", "value": false},
+        {"metric": "first_fault_time_s", "op": "<=", "value": 3.0},
+        {"metric": "peak_current_a", "op": "<", "value": 10.0},
+        {"metric": "duty_bounds_ok", "op": "==", "value": true},
+        {"metric": "max_duty_while_faulted", "op": "==", "value": 0},
+        {"metric": "final_state", "op": "==", "value": "FAULT"}
+      ],
+      "requirement_ids": ["R-13", "R-08"],
+      "tags": ["disturbance", "stall"]
+    },
+    {
+      "schema_version": 1,
+      "id": "stalled_feedback",
+      "title": "Speed feedback stuck at 0 RPM from 2.0 s",
+      "description": "Measured speed overridden to 0 for 1.5 s while the real rotor keeps turning.",
+      "duration_s": 4.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "events": [
+        {"time_s": 0.0, "type": "enable"},
+        {"time_s": 2.0, "type": "measured_speed_override", "value_rpm": 0, "duration_s": 1.5}
+      ],
+      "assertions": [
+        {"metric": "fault_seen_stall", "op": "==", "value": true},
+        {"metric": "first_fault_time_s", "op": "<=", "value": 2.6},
+        {"metric": "peak_current_a", "op": "<", "value": 10.0},
+        {"metric": "duty_bounds_ok", "op": "==", "value": true},
+        {"metric": "max_duty_while_faulted", "op": "==", "value": 0}
+      ],
+      "requirement_ids": ["R-13"],
+      "tags": ["fault-injection", "stall"]
+    },
+    {
+      "schema_version": 1,
+      "id": "fault_latch_reset",
+      "title": "Overcurrent latch, rejected resets, accepted reset, separate enable",
+      "duration_s": 6.0,
+      "commands": [{"time_s": 0.0, "rpm": 1500}],
+      "description": "Reset at 1.2 s while enabled (must be rejected), disable at 1.5 s, reset at 1.6 s while still spinning (must be rejected), reset at 3.5 s after standstill (must be accepted), new enable at 4.0 s.",
+      "events": [
+        {"time_s": 0.0, "type": "enable"},
+        {"time_s": 1.0, "type": "measured_current_override", "value_a": 10.5},
+        {"time_s": 1.2, "type": "reset"},
+        {"time_s": 1.5, "type": "disable"},
+        {"time_s": 1.6, "type": "reset"},
+        {"time_s": 3.5, "type": "reset"},
+        {"time_s": 4.0, "type": "enable"}
+      ],
+      "assertions": [
+        {"metric": "fault_seen_overcurrent", "op": "==", "value": true},
+        {"metric": "fault_latency_samples", "op": "==", "value": 0},
+        {"metric": "reset_rejected_count", "op": ">=", "value": 2},
+        {"metric": "reset_accepted_count", "op": "==", "value": 1},
+        {"metric": "running_after_fault_before_reset", "op": "==", "value": false},
+        {"metric": "running_after_reset_before_enable", "op": "==", "value": false},
+        {"metric": "final_state", "op": "==", "value": "RUNNING"}
+      ],
+      "requirement_ids": ["R-12"],
+      "tags": ["state-machine", "fault-injection"]
+    },
+    {
+      "schema_version": 1,
+      "id": "repeat_determinism",
+      "title": "Two-step scenario executed twice; logs must be bit-identical",
+      "duration_s": 7.0,
+      "repeat_runs": 2,
+      "commands": [{"time_s": 0.0, "rpm": 1500}, {"time_s": 3.5, "rpm": 3000}],
+      "events": [{"time_s": 0.0, "type": "enable"}],
+      "assertions": [
+        {"metric": "repeat_identical", "op": "==", "value": true},
+        {"metric": "all_finite", "op": "==", "value": true}
+      ],
+      "requirement_ids": ["R-14"],
+      "tags": ["determinism"]
+    }
+  ]
+}

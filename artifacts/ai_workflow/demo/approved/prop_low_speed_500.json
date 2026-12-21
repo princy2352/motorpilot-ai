@@ -1,0 +1,56 @@
+{
+  "approval": {
+    "reviewer": "offline-demo-script",
+    "kind": "scripted_demo",
+    "statement": "Scripted approval for the offline demonstration only; no human reviewed these expectations. Valid only in the isolated demo registry.",
+    "approved_utc": "2026-12-21T23:07:05+00:00",
+    "scenario_sha256": "af82a418b2bd64a7a0fa66af7d126d0b249dd2ea8b50a09e80ebd5520dad270e",
+    "proposal_source": "offline",
+    "batch_id": "batch-20261221T230704Z-f268"
+  },
+  "scenario": {
+    "schema_version": 1,
+    "id": "prop_low_speed_500",
+    "title": "Low-speed 500 RPM tracking",
+    "description": "Fixture: tracking near the low end of the operating range.",
+    "duration_s": 4.0,
+    "commands": [
+      {
+        "time_s": 0.0,
+        "rpm": 500
+      }
+    ],
+    "events": [
+      {
+        "time_s": 0.0,
+        "type": "enable"
+      }
+    ],
+    "assertions": [
+      {
+        "metric": "final_mae_pct",
+        "op": "<=",
+        "value": 3.0
+      },
+      {
+        "metric": "max_settling_time_s",
+        "op": "<=",
+        "value": 2.0
+      },
+      {
+        "metric": "max_overshoot_pct",
+        "op": "<=",
+        "value": 15.0
+      },
+      {
+        "metric": "fault_samples",
+        "op": "==",
+        "value": 0
+      }
+    ],
+    "requirement_ids": [
+      "R-03",
+      "R-05"
+    ]
+  }
+}

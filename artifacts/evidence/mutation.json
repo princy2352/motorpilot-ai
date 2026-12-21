@@ -1,0 +1,214 @@
+{
+  "method": "one exact textual change per temporary copy of firmware/src/motor_controller.c; existing C unit tests + curated SIL suite re-run unchanged",
+  "total": 10,
+  "compiled": 10,
+  "detected": 10,
+  "detected_by_unit": 10,
+  "detected_by_sil": 8,
+  "survived": [],
+  "mutants": [
+    {
+      "id": "M01_trip_threshold",
+      "requirement": "R-09",
+      "description": "overcurrent trip threshold raised by 50 %",
+      "compiled": true,
+      "unit_failed": 6,
+      "unit_exit_code": 1,
+      "unit_failed_ids": [
+        "UT-OC-01",
+        "UT-LAT-01",
+        "UT-LAT-02",
+        "UT-LAT-03",
+        "UT-LAT-04",
+        "UT-LAT-06"
+      ],
+      "sil_failed": 2,
+      "sil_failed_ids": [
+        "hard_overcurrent",
+        "fault_latch_reset"
+      ],
+      "detected": true,
+      "error": null,
+      "duration_s": 3.07
+    },
+    {
+      "id": "M02_reset_while_enabled",
+      "requirement": "R-12",
+      "description": "reset accepted while the enable input is still asserted",
+      "compiled": true,
+      "unit_failed": 1,
+      "unit_exit_code": 1,
+      "unit_failed_ids": [
+        "UT-LAT-02"
+      ],
+      "sil_failed": 0,
+      "sil_failed_ids": [],
+      "detected": true,
+      "error": null,
+      "duration_s": 3.08
+    },
+    {
+      "id": "M03_no_antiwindup",
+      "requirement": "R-07",
+      "description": "upward integrator clamp removed (integrator winds up)",
+      "compiled": true,
+      "unit_failed": 4,
+      "unit_exit_code": 1,
+      "unit_failed_ids": [
+        "UT-AW-01",
+        "UT-AW-03",
+        "UT-CL-01",
+        "UT-CL-03"
+      ],
+      "sil_failed": 0,
+      "sil_failed_ids": [],
+      "detected": true,
+      "error": null,
+      "duration_s": 3.07
+    },
+    {
+      "id": "M04_duty_unbounded",
+      "requirement": "R-06",
+      "description": "duty clamped to 1.0 instead of the ceiling / max_duty",
+      "compiled": true,
+      "unit_failed": 4,
+      "unit_exit_code": 1,
+      "unit_failed_ids": [
+        "UT-SAT-01",
+        "UT-AW-03",
+        "UT-CL-01",
+        "UT-CL-03"
+      ],
+      "sil_failed": 1,
+      "sil_failed_ids": [
+        "locked_rotor_stall"
+      ],
+      "detected": true,
+      "error": null,
+      "duration_s": 3.08
+    },
+    {
+      "id": "M05_stall_delayed",
+      "requirement": "R-13",
+      "description": "stall fault needs twice the configured time",
+      "compiled": true,
+      "unit_failed": 1,
+      "unit_exit_code": 1,
+      "unit_failed_ids": [
+        "UT-STALL-01"
+      ],
+      "sil_failed": 2,
+      "sil_failed_ids": [
+        "locked_rotor_stall",
+        "stalled_feedback"
+      ],
+      "detected": true,
+      "error": null,
+      "duration_s": 3.07
+    },
+    {
+      "id": "M06_nan_unchecked",
+      "requirement": "R-10",
+      "description": "non-finite sensor readings no longer rejected",
+      "compiled": true,
+      "unit_failed": 1,
+      "unit_exit_code": 1,
+      "unit_failed_ids": [
+        "UT-SNS-02"
+      ],
+      "sil_failed": 1,
+      "sil_failed_ids": [
+        "sensor_nan_speed"
+      ],
+      "detected": true,
+      "error": null,
+      "duration_s": 3.1
+    },
+    {
+      "id": "M07_cmd_clamp_overspeed",
+      "requirement": "R-06",
+      "description": "command clamped to overspeed_rpm instead of max_rpm",
+      "compiled": true,
+      "unit_failed": 1,
+      "unit_exit_code": 1,
+      "unit_failed_ids": [
+        "UT-CMD-02"
+      ],
+      "sil_failed": 1,
+      "sil_failed_ids": [
+        "command_bounds"
+      ],
+      "detected": true,
+      "error": null,
+      "duration_s": 3.24
+    },
+    {
+      "id": "M08_no_foldback",
+      "requirement": "R-08",
+      "description": "soft current-limit foldback disabled",
+      "compiled": true,
+      "unit_failed": 2,
+      "unit_exit_code": 1,
+      "unit_failed_ids": [
+        "UT-CL-01",
+        "UT-CL-03"
+      ],
+      "sil_failed": 1,
+      "sil_failed_ids": [
+        "locked_rotor_stall"
+      ],
+      "detected": true,
+      "error": null,
+      "duration_s": 3.09
+    },
+    {
+      "id": "M09_fault_not_zeroed",
+      "requirement": "R-09",
+      "description": "duty not forced to zero in the sample that latches a fault",
+      "compiled": true,
+      "unit_failed": 9,
+      "unit_exit_code": 1,
+      "unit_failed_ids": [
+        "UT-CMD-03",
+        "UT-OC-01",
+        "UT-SNS-01",
+        "UT-SNS-02",
+        "UT-SNS-03",
+        "UT-OS-01",
+        "UT-LAT-01",
+        "UT-LAT-02",
+        "UT-LAT-03"
+      ],
+      "sil_failed": 5,
+      "sil_failed_ids": [
+        "hard_overcurrent",
+        "sensor_dropout",
+        "sensor_nan_speed",
+        "overspeed_override",
+        "fault_latch_reset"
+      ],
+      "detected": true,
+      "error": null,
+      "duration_s": 3.22
+    },
+    {
+      "id": "M10_overspeed_off",
+      "requirement": "R-11",
+      "description": "overspeed comparator compares against max_rpm * 10",
+      "compiled": true,
+      "unit_failed": 2,
+      "unit_exit_code": 1,
+      "unit_failed_ids": [
+        "UT-OS-01",
+        "UT-LAT-06"
+      ],
+      "sil_failed": 1,
+      "sil_failed_ids": [
+        "overspeed_override"
+      ],
+      "detected": true,
+      "error": null,
+      "duration_s": 3.25
+    }
+  ]
+}

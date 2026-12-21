@@ -1,0 +1,110 @@
+{
+  "workspace": "artifacts/ai_workflow/demo",
+  "batch": "batch-20261221T230704Z-f268",
+  "label": "Deterministic fixture written by the project author for the offline demonstration. These are NOT outputs of a language model.",
+  "proposals_valid": [
+    "prop_low_speed_500",
+    "prop_load_step_at_3000",
+    "prop_fast_settling_2000"
+  ],
+  "proposals_rejected": [
+    {
+      "id": "prop_shell_injection",
+      "codes": [
+        "schema"
+      ]
+    },
+    {
+      "id": "nominal_step_1500",
+      "codes": [
+        "id_collision",
+        "id_namespace"
+      ]
+    },
+    {
+      "id": "prop_out_of_bounds",
+      "codes": [
+        "schema"
+      ]
+    }
+  ],
+  "gate": [
+    {
+      "id": "prop_low_speed_500",
+      "refused": true,
+      "message": "Error executing tool run_scenario: scenario 'prop_low_speed_500' is not a registered curated or approved scenario (unapproved proposals cannot be executed)"
+    },
+    {
+      "id": "prop_load_step_at_3000",
+      "refused": true,
+      "message": "Error executing tool run_scenario: scenario 'prop_load_step_at_3000' is not a registered curated or approved scenario (unapproved proposals cannot be executed)"
+    },
+    {
+      "id": "prop_fast_settling_2000",
+      "refused": true,
+      "message": "Error executing tool run_scenario: scenario 'prop_fast_settling_2000' is not a registered curated or approved scenario (unapproved proposals cannot be executed)"
+    }
+  ],
+  "approval": [
+    "scripted_demo",
+    "scripted_demo",
+    "scripted_demo"
+  ],
+  "executions": [
+    {
+      "id": "prop_fast_settling_2000",
+      "run_id": "run-20261221T230706Z-8d00b1",
+      "status": "FAIL",
+      "library_sha256": "a7303cb912ff876f45e4cd327cd3887fe44e9d810f3780985b56517abb03a03e",
+      "failed_assertions": [
+        {
+          "metric": "max_settling_time_s",
+          "op": "<=",
+          "expected": 0.3,
+          "observed": 0.792,
+          "unit": "s",
+          "passed": false,
+          "reason": "observed 0.792 does not satisfy <= 0.3"
+        }
+      ],
+      "evidence": "artifacts/runs/run-20261221T230706Z-8d00b1/results.json"
+    },
+    {
+      "id": "prop_load_step_at_3000",
+      "run_id": "run-20261221T230706Z-ed3b8a",
+      "status": "PASS",
+      "library_sha256": "a7303cb912ff876f45e4cd327cd3887fe44e9d810f3780985b56517abb03a03e",
+      "failed_assertions": [],
+      "evidence": "artifacts/runs/run-20261221T230706Z-ed3b8a/results.json"
+    },
+    {
+      "id": "prop_low_speed_500",
+      "run_id": "run-20261221T230706Z-a24730",
+      "status": "PASS",
+      "library_sha256": "a7303cb912ff876f45e4cd327cd3887fe44e9d810f3780985b56517abb03a03e",
+      "failed_assertions": [],
+      "evidence": "artifacts/runs/run-20261221T230706Z-a24730/results.json"
+    }
+  ],
+  "diagnoses": [
+    {
+      "run_id": "run-20261221T230706Z-8d00b1",
+      "markdown": "artifacts/ai_workflow/demo/diagnoses/run-20261221T230706Z-8d00b1.md",
+      "classifications": [
+        "expectation_stricter_than_requirement"
+      ]
+    }
+  ],
+  "checks": {
+    "invalid_proposals_rejected_with_diagnostics": true,
+    "valid_proposals_held_pending": true,
+    "gate_refuses_unapproved_execution": true,
+    "approved_scenarios_executed_via_mcp": true,
+    "expected_pass_fail_pattern": true,
+    "failure_diagnosed_from_evidence": true
+  },
+  "passed": true,
+  "live_llm": "not used in the offline demo",
+  "duration_s": 2.59,
+  "checked_utc": "2026-12-21T23:07:07+00:00"
+}
